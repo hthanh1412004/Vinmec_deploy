@@ -181,7 +181,7 @@
   },
   {
     "file": "app/web/app.js",
-    "sha256": "02f9786ea4bf6d4d864960bb4813836e9ff1cfda3c51392e1b13e3f6ae04d7d2"
+    "sha256": "291435c3a07c3d2690f1ee186623e768ad04bf1ca0130db6a7545f399b4477df"
   },
   {
     "file": "app/web/barcode.js",
@@ -245,7 +245,7 @@
   },
   {
     "file": "app/web/index.html",
-    "sha256": "28506d1ad7407eb2a8fe3d3e8b2f488bed266be4e0ebdc3bba6d35232cd6b02e"
+    "sha256": "6beae426f6659f50a10fc6edf79bca8e6a02e9bcce7ccc8f05e6fa6565f44c95"
   },
   {
     "file": "app/web/kiosk.css",
@@ -281,11 +281,11 @@
   },
   {
     "file": "app/web/quan-ly.html",
-    "sha256": "f094807d96152a0f304fb1c5711a572913abd9d538be94fc41594293bba2fd4f"
+    "sha256": "fa6699e5e05433e22f162e7e3d4e1536cae8068dc07837ea4a48ae59a254f2ec"
   },
   {
     "file": "app/web/quan-ly.js",
-    "sha256": "4a2676da07a3a237c1aa675ec9b25dafb3e49593d35e0a971c0aa5699d9f0741"
+    "sha256": "e42c9d9227cf435ac804f74e1400d8dc79f236f6477d82d8bced3b14ceaebf99"
   },
   {
     "file": "app/web/quay.html",
@@ -349,7 +349,7 @@
   },
   {
     "file": "RENDER.md",
-    "sha256": "fc3a2220d10627d9d497cf6ebaa2fe921a9ea91494d732152ce7585aefe6cca9"
+    "sha256": "84842367d3bc7d07525c45ce230618c3a62767819a23972881c456c1c96367d3"
   },
   {
     "file": "app/render_start.py",
@@ -369,7 +369,7 @@
   },
   {
     "file": "app/web/demo.html",
-    "sha256": "80c5035f638ea4f66f065bbb8377f311ecd76ea25fe5fca0a60c2c2f8ef90a63"
+    "sha256": "c2a5b9e12e10f0c2b1fa332f1bdc110d7fa5ec03e243791b60c1b718a2a7cf07"
   },
   {
     "file": "app/web/demo.css",
@@ -382,5 +382,13 @@
   {
     "file": "app/web/demo-nav.js",
     "sha256": "78c8afff290a7d2bbe1c1d0081879f014ac3f1275f0ac11b3391db2c92f7119b"
+  },
+  {
+    "file": "app/web/onboarding.js",
+    "sha256": "520fbf46feb7729094fd1afb9d10a1c40e9b4359f77ffa615e052b70d69f1f1f"
+  },
+  {
+    "file": "app/web/onboarding.css",
+    "sha256": "fc019e930e0af421d60f569e8e7f777d87b0ffa5374b68fa57cf871cabd35aac"
   }
 ]

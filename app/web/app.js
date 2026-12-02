@@ -87,7 +87,7 @@ const blank = () => ({
 });
 
 const S = {
-  cfg: null, screen: 'ca_nhan', group: 0, d: blank(), errs: {}, showErr: false,
+  cfg: null, demoLoading: false, screen: 'ca_nhan', group: 0, d: blank(), errs: {}, showErr: false,
   fromReview: false, ref: null, sending: false, netErr: null, srvErr: null, expand: false,
   saveOk: true, resume: null,
   moi: null, moiKhoa: '', maErr: '', maBusy: false,   // mã khám do công ty gửi (thông tin điền sẵn) + khóa đã dùng (chuỗi đường dẫn / mã)
@@ -1079,6 +1079,7 @@ async function boot() {
     return;
   }
   if (qs.get('m')) {                                   // mở từ đường dẫn mời (Zalo): tự tra mã, bỏ qua màn nhập mã
+    S.demoLoading = qs.get('demo') === '1';
     await traMa({ m: qs.get('m') });
     if (qs.get('demo') === '1' && S.moi) {
       try {
@@ -1087,6 +1088,7 @@ async function boot() {
         S.resume = null; S.errs = {}; S.showErr = false; go('ca_nhan');
       } catch { notify('Chưa tải được dữ liệu mẫu. Bạn có thể điền thông tin giả lập hoặc quay lại trang demo để thử lại.'); }
     }
+    if (S.demoLoading) { S.demoLoading = false; render(); }
     return;
   }
   loadDraft();
