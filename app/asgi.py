@@ -5,13 +5,47 @@ from email.message import Message
 from email.parser import BytesParser
 import io
 import os
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import server
+import demo
 
 
 class WebHandler(server.Handler):
     HTTPS = True
+
+    def do_GET(self):
+        url = urlparse(self.path)
+        if url.path.startswith("/api/demo/"):
+            if not demo.enabled():
+                return self._json({"loi": "Không tìm thấy"}, 404)
+            if url.path == "/api/demo/thong-tin":
+                return self._json(demo.info(server))
+            if url.path == "/api/demo/mau":
+                value = parse_qs(url.query).get("m", [""])[0]
+                people = demo.fixture_people(server)
+                if len(people) == 3 and value and value == people[2]["chuoi"]:
+                    record, errors = server.kiem_tra(demo.sample_payload(server, people[2], 2), server.doc_cau_hinh())
+                    return self._json(record) if not errors else self._json({"loi": "Mẫu chưa sẵn sàng"}, 503)
+                return self._json({"loi": "Không có phiếu mẫu này"}, 404)
+            return self._json({"loi": "Không tìm thấy"}, 404)
+        if demo.enabled() and (url.path in ("/demo", "/demo/") or (url.path == "/" and not url.query)):
+            return self._static("/demo.html")
+        if url.path in ("/demo", "/demo/"):
+            return self._json({"loi": "Không tìm thấy"}, 404)
+        return super().do_GET()
+
+    def do_POST(self):
+        if urlparse(self.path).path.startswith("/api/demo/"):
+            if not demo.enabled():
+                return self._json({"loi": "Không tìm thấy"}, 404)
+            if urlparse(self.path).path == "/api/demo/dang-nhap":
+                body = self._doc_json()
+                if body is not None:
+                    return demo.login(self, server, body)
+                return
+            return self._json({"loi": "Không tìm thấy"}, 404)
+        return super().do_POST()
 
     def log_message(self, *args):
         # URL có thể có mã mời. Không đưa query/cookie/body vào access log.

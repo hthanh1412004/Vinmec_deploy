@@ -71,7 +71,7 @@ function logo(cao = 56) {
 
 // ============================================================ trạng thái
 const S = {
-  view: 'boot', vaiTro: 'cong_ty', tk: '', cty: null, rows: [], dots: [], dot: '', info: { ho_tro: { dien_thoai: '1900 xxxx', gio_lam_viec: '[Thứ Hai – Thứ Bảy, 7:00 – 16:30]' }, duong_dan_khai_bao: null },
+  view: 'boot', demo: false, vaiTro: 'cong_ty', tk: '', cty: null, rows: [], dots: [], dot: '', info: { ho_tro: { dien_thoai: '1900 xxxx', gio_lam_viec: '[Thứ Hai – Thứ Bảy, 7:00 – 16:30]' }, duong_dan_khai_bao: null },
   state: 'ok', q: '', from: '', to: '', sk: 'name', dir: 1, page: 1, ov: 'none', sel: null, toast: null, expired: false,
   loginErr: '', tendn: '', pw: false, busy: false, copied: false, exportBusy: false, exportErr: '', idleSec: 900, opener: null, focusOv: false,
   goiKham: { coban: 'Gói cơ bản', tieuchuan: 'Gói tiêu chuẩn' }, xn: null,
@@ -180,6 +180,17 @@ function quenMatKhau() {
 // Mật khẩu vừa đăng nhập (chỉ giữ trong bộ nhớ đến khi đổi xong) để không bắt nhập lại mật khẩu hiện tại
 let mkVuaDangNhap = null;
 
+async function dangNhapDemo(vaiTro) {
+  if (S.busy) return;
+  S.busy = true; S.loginErr = ''; render();
+  try {
+    const response = await fetch('/api/demo/dang-nhap', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ vai_tro: vaiTro }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.loi || 'Chưa đăng nhập được tài khoản demo.');
+    location.assign('/quan-ly');
+  } catch (e) { S.busy = false; S.loginErr = e.message || 'Không kết nối được. Vui lòng thử lại.'; render(); }
+}
+
 function loginView() {
   const submit = async (ev) => {
     ev.preventDefault();
@@ -204,6 +215,11 @@ function loginView() {
     h('div', { class: 'formside' },
       h('form', { class: 'card', onsubmit: submit, novalidate: true },
         h('h2', {}, 'Đăng nhập'),
+        S.demo ? h('section', { class: 'demo-login', 'aria-label': 'Đăng nhập nhanh bản demo' },
+          h('strong', {}, 'Dùng thử ngay, không cần mật khẩu'),
+          btn(S.busy ? 'Đang đăng nhập…' : 'Vào vai trò bác sĩ', 'user', '', () => dangNhapDemo('bac_si'), { disabled: S.busy }),
+          btn('Vào vai trò công ty', 'users', 'sec', () => dangNhapDemo('cong_ty'), { disabled: S.busy }),
+          h('a', { href: '/demo' }, 'Xem hướng dẫn và hồ sơ mẫu')) : null,
         S.loginErr ? h('div', { class: 'msg err', role: 'alert' }, ic('alert', 20, 2), h('span', {}, S.loginErr)) : null,
         h('div', { class: 'fld' }, h('label', { for: 'tendn' }, 'Tên đăng nhập'),
           h('input', { id: 'tendn', class: 'in', type: 'text', autocomplete: 'username', value: S.tendn, autocapitalize: 'none', spellcheck: 'false', 'aria-invalid': S.loginErr ? 'true' : null })),
@@ -272,12 +288,14 @@ function dauTrang(thuongHieu, gon = false) {
   if (gon) {
     return h('header', { class: 'top gon' }, h('div', { class: 'top-in' }, thuongHieu,
       h('nav', { class: 'nav', 'aria-label': 'Tài khoản' },
+        S.demo ? h('a', { href: '/demo', class: 'lnk demo-home' }, 'Hướng dẫn demo') : null,
         h('button', { type: 'button', class: 'lnk who-out', id: 'b-out', title: 'Bấm để đăng xuất', 'aria-label': `${S.tk} — bấm để đăng xuất`, onclick: dangXuat },
           ic('user', 20, 2), S.tk, ic('logout', 18, 2)))));
   }
   return h('header', { class: 'top' }, h('div', { class: 'top-in' },
     thuongHieu || h('div', { class: 'brand' }, logo(), h('div', { class: 'name' }, 'Quản lý đăng ký khám sức khỏe')),
     h('nav', { class: 'nav', 'aria-label': 'Tài khoản' },
+      S.demo ? h('a', { href: '/demo', class: 'lnk demo-home' }, 'Hướng dẫn demo') : null,
       h('button', { type: 'button', class: 'lnk', id: 'b-help', onclick: () => moOv('help') }, ic('help', 20, 2), 'Hỗ trợ'),
       h('span', { class: 'lnk who' }, ic('user', 20, 2), S.tk),
       h('button', { type: 'button', class: 'lnk', id: 'b-out', onclick: async () => { try { await api('dang-xuat', { body: {} }); } catch { /* bỏ qua */ } toLogin(); } }, ic('logout', 20, 2), 'Đăng xuất'))));
@@ -830,7 +848,7 @@ document.addEventListener('keydown', (ev) => {
 
 async function boot() {
   render();
-  try { S.info.ho_tro = (await api('thong-tin')).ho_tro; } catch { /* dùng giá trị giữ chỗ */ }
+  try { const info = await api('thong-tin'); S.info.ho_tro = info.ho_tro; S.demo = info.demo === true; } catch { /* dùng giá trị giữ chỗ */ }
   try {
     const t = await api('toi');
     Object.assign(S, { view: 'main', vaiTro: t.vai_tro, tk: t.tai_khoan, idleSec: t.het_phien_giay || 900 });

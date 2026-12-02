@@ -1080,6 +1080,13 @@ async function boot() {
   }
   if (qs.get('m')) {                                   // mở từ đường dẫn mời (Zalo): tự tra mã, bỏ qua màn nhập mã
     await traMa({ m: qs.get('m') });
+    if (qs.get('demo') === '1' && S.moi) {
+      try {
+        const sample = await api('/api/demo/mau?' + new URLSearchParams({ m: qs.get('m') }));
+        S.d = tuBanDaGui(sample); S.dieuChinh = !!S.moi.da_khai;
+        S.resume = null; S.errs = {}; S.showErr = false; go('ca_nhan');
+      } catch { notify('Chưa tải được dữ liệu mẫu. Bạn có thể điền thông tin giả lập hoặc quay lại trang demo để thử lại.'); }
+    }
     return;
   }
   loadDraft();

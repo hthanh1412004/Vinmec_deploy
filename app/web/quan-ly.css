@@ -56,6 +56,10 @@ a { color: var(--action); }
 .formside { width: 100%; display: flex; justify-content: center; }
 .quen-mk { text-align: center; color: var(--ink2); }
 .quen-mk a { color: var(--action); font-weight: 700; }
+.demo-login { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid var(--line2); border-radius: 10px; background: var(--accent); margin-bottom: 20px; }
+.demo-login strong, .demo-login a { font-size: 14px; }
+.demo-login .btn { white-space: normal; text-align: center; }
+.demo-home { text-decoration: none; border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
 .card {
   width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px;
   display: flex; flex-direction: column; gap: 22px;

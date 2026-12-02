@@ -83,7 +83,7 @@ function bvView() {
       h('div', { class: 'xuat' }, !nXn ? h('span', { id: 'bv-ly-do' }, n ? 'Chưa có ai được công ty xác nhận.' : 'Ngày này chưa có đăng ký.') : null,
         btn(b.xuatDang ? 'Đang xuất…' : 'Tải Excel', 'download', 'sec', bvXuat, { id: 'bv-xuat', disabled: !nXn || b.state === 'loading' || b.xuatDang, 'aria-describedby': nXn ? null : 'bv-ly-do' }),
         btn(dangDua(b) ? 'Đang đưa vào OH…' : 'Tạo danh sách', 'send', '', () => { b.ohLoi = ''; b.ohBoQua = true; moOv('bv-oh'); },
-          { id: 'bv-tao', disabled: !nXn || b.state === 'loading' || dangDua(b), 'aria-describedby': nXn ? null : 'bv-ly-do' }))),
+          { id: 'bv-tao', disabled: S.demo || !nXn || b.state === 'loading' || dangDua(b), title: S.demo ? 'Điều khiển OH cần máy Windows tại bệnh viện. Bản demo hỗ trợ tải Excel và phiếu Word.' : null, 'aria-describedby': nXn ? null : 'bv-ly-do' }))),
     than);
 
 

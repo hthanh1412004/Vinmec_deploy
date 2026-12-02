@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B7A73">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Trải nghiệm demo dành cho bác sĩ · Vinmec</title>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="top"><a href="/demo" aria-label="Trang demo Vinmec"><img src="/logo-vinmec.png" alt="Vinmec" width="158"></a><span class="demo-tag">KHÔNG GIAN DEMO</span></header>
+  <main id="main">
+    <div class="intro"><p class="eyebrow">KHÁM SỨC KHỎE · TRẢI NGHIỆM HỆ THỐNG</p><h1>Bác sĩ muốn thử phần nào?</h1><p>Chọn một vai trò để bắt đầu. Tài khoản và hồ sơ mẫu đã được chuẩn bị sẵn.</p></div>
+    <div id="status" class="status" role="status" aria-live="polite">Đang chuẩn bị phiên demo… Lần mở đầu có thể mất khoảng một phút.</div>
+    <div id="error" class="error" role="alert" hidden><p id="error-text"></p><button type="button" id="retry">Thử lại</button></div>
+    <section class="roles" aria-label="Chọn vai trò trải nghiệm">
+      <article class="role doctor"><span class="role-number">01 / BỆNH VIỆN</span><div class="role-symbol" aria-hidden="true">✚</div><h2>Bác sĩ / bệnh viện</h2><p>Xem hồ sơ đã khai, kiểm tra thông tin, tải phiếu khám và danh sách Excel.</p><div class="account">Tài khoản <strong>bacsi.demo</strong></div><button type="button" data-role="bac_si" disabled>Vào màn hình bác sĩ <span aria-hidden="true">→</span></button><small>Đăng nhập ngay, không cần nhập mật khẩu</small></article>
+      <article class="role company"><span class="role-number">02 / CÔNG TY</span><div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 28V8h14v20M19 15h8v13M2 28h28M10 13h4M10 18h4M10 23h4M23 20h1M23 24h1"/></svg></div><h2>Nhân sự công ty</h2><p>Thêm người khám, lấy đường dẫn mời và xác nhận gói khám cho từng hồ sơ.</p><div class="account">Tài khoản <strong>nhansu.demo</strong> · VINFAST</div><button type="button" data-role="cong_ty" disabled>Vào màn hình công ty <span aria-hidden="true">→</span></button><small>Thử vai trò đơn vị đăng ký khám đoàn</small></article>
+      <article class="role patient"><span class="role-number">03 / NGƯỜI KHÁM</span><div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="5" width="18" height="24" rx="2"/><path d="M12 3h8v5h-8zM11 14h10M11 19h10M11 24h6"/></svg></div><h2>Tự khai thử</h2><p>Trải nghiệm phiếu khai báo từ đầu đến cuối. Thông tin giả lập được điền sẵn để thử nhanh.</p><div class="account">Hồ sơ <strong>LÊ VĂN MẪU</strong></div><a id="patient" class="button" aria-disabled="true">Mở phiếu khai báo <span aria-hidden="true">→</span></a><small>Không cần tài khoản · dùng được trên điện thoại</small></article>
+    </section>
+    <section class="walkthrough" aria-labelledby="walkthrough-title"><div class="section-head"><div><p class="eyebrow">GỢI Ý CHO LẦN ĐẦU</p><h2 id="walkthrough-title">Thử trọn quy trình trong 3 bước</h2></div><span class="time">Khoảng 5 phút</span></div><ol class="steps"><li><span>1</span><div><h3>Khách tự khai</h3><p>Chọn “Mở phiếu khai báo”, xem thông tin mẫu, đi tiếp các bước rồi xác nhận gửi.</p></div></li><li><span>2</span><div><h3>Công ty xác nhận</h3><p>Vào vai trò công ty, tìm hồ sơ vừa gửi và chọn gói khám để xác nhận.</p></div></li><li><span>3</span><div><h3>Bác sĩ kiểm tra</h3><p>Chuyển sang vai trò bác sĩ, bấm tên người khám để xem/sửa; tải phiếu Word hoặc Excel.</p></div></li></ol></section>
+    <section class="samples" aria-labelledby="samples-title"><div class="section-head"><div><p class="eyebrow">CÓ THỂ THỬ NGAY</p><h2 id="samples-title">Hồ sơ mẫu trong hệ thống</h2></div><button class="refresh" type="button" id="refresh" disabled>Làm mới trạng thái</button></div><div id="sample-list" aria-busy="true"><p class="muted">Đang tải hồ sơ mẫu…</p></div><p class="hint">Hồ sơ đã xác nhận có thể tải phiếu ngay. Bấm “Sao chép mã” rồi dán vào ô tìm kiếm ở màn hình bác sĩ.</p></section>
+    <aside class="notice"><strong>Chỉ dùng dữ liệu giả lập.</strong> Đây là không gian demo dùng chung; thao tác của người khác có thể xuất hiện trong danh sách. Điều khiển OH và in trực tiếp tại kiosk cần máy Windows ở bệnh viện; bản web cho phép tải file để xem thử.</aside>
+  </main>
+  <footer><span>Vinmec · Demo quy trình khám sức khỏe</span><a href="/quan-ly">Đăng nhập bằng tài khoản khác</a></footer>
+  <noscript><p>Cần bật JavaScript để dùng nút đăng nhập demo. Bạn vẫn có thể <a href="/quan-ly">mở trang đăng nhập</a>.</p></noscript>
+</body>
+</html>

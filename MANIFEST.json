@@ -77,7 +77,7 @@
   },
   {
     "file": "app/asgi.py",
-    "sha256": "0f8985614a215646efb3c3f5a87844b998314b86a85039207e027dc9519d996c"
+    "sha256": "62149612af8f297ca59d4dbbcf084ec1c666bb36b2aaf502c2e0ea0b68cbcf79"
   },
   {
     "file": "app/data/cau_hinh.json",
@@ -149,7 +149,7 @@
   },
   {
     "file": "app/server.py",
-    "sha256": "9078e51b1c07376aa81114bded61594c4bca676f395ef59e9badc8d38e34ab55"
+    "sha256": "1bb31b9127e7682306532ca115954d92a125553ec12d52e54cd72fa7303802c0"
   },
   {
     "file": "app/tools/dien_phieu.py",
@@ -181,7 +181,7 @@
   },
   {
     "file": "app/web/app.js",
-    "sha256": "082f52ec3e2fc472214568205a791624690ebfb619f3ff69b453d020f9563fa6"
+    "sha256": "02f9786ea4bf6d4d864960bb4813836e9ff1cfda3c51392e1b13e3f6ae04d7d2"
   },
   {
     "file": "app/web/barcode.js",
@@ -245,7 +245,7 @@
   },
   {
     "file": "app/web/index.html",
-    "sha256": "9ae12045039ce293c63dd87240911bd3fa3c6c01365f0ece05e010a1a0892283"
+    "sha256": "28506d1ad7407eb2a8fe3d3e8b2f488bed266be4e0ebdc3bba6d35232cd6b02e"
   },
   {
     "file": "app/web/kiosk.css",
@@ -269,7 +269,7 @@
   },
   {
     "file": "app/web/quan-ly-bv.js",
-    "sha256": "864f2665063829ac87a81d6920ccc3e45351aaae639685c240a9c493111fa723"
+    "sha256": "d2261dbe348436c74b7d5b65e19467ebe3ecc4a49a11a5e4d04cbadc31435a3d"
   },
   {
     "file": "app/web/quan-ly-le.js",
@@ -277,7 +277,7 @@
   },
   {
     "file": "app/web/quan-ly.css",
-    "sha256": "5ac87a3b14286caaf57a3adaaec2cf463ee649f9ceaaa684897aae87c6167531"
+    "sha256": "6a17c39858a89f26eae756cf67e2d0545e7a3fefc689eb1b95f4fe3f3c1f4aca"
   },
   {
     "file": "app/web/quan-ly.html",
@@ -285,7 +285,7 @@
   },
   {
     "file": "app/web/quan-ly.js",
-    "sha256": "7dd49258478dfae09c8853b92af338977cd7ef9265ef028493ad4f59d51d6e98"
+    "sha256": "4a2676da07a3a237c1aa675ec9b25dafb3e49593d35e0a971c0aa5699d9f0741"
   },
   {
     "file": "app/web/quay.html",
@@ -305,7 +305,7 @@
   },
   {
     "file": "app/web/styles.css",
-    "sha256": "d15e62eeed005b88a58029b1b0e66f052ca1938ff75083ea775ea98b631f2e5b"
+    "sha256": "5c4a02f39c8e43acf126a733aca77846605b5b46ca5b21e50c79313f4d7718eb"
   },
   {
     "file": ".dockerignore",
@@ -345,18 +345,42 @@
   },
   {
     "file": "render.yaml",
-    "sha256": "54e7318892d1b1eca34aeb346785c66429d88f6693a4345e10f05a0c192f4fd1"
+    "sha256": "533ec33b6ea1badc904095cb54a1cc1b65430d1e9bf74227feec7334370586cf"
   },
   {
     "file": "RENDER.md",
-    "sha256": "632fd588ca2047d205a8a9ccf22d9228a5c23116cc90275e24a3edffb2cafdd2"
+    "sha256": "fb2d3dbdd8c61d146e18e27a36e592d2578d56f09ff4cc25e760dba54d73dbab"
   },
   {
     "file": "app/render_start.py",
-    "sha256": "ca1f9f6049177bbf8b3524ab5b8c233c9a4c757a6d9de4cb724a4aa93481ccb5"
+    "sha256": "330d9056bf02a35fd518e0c9790a5d9cdf06b47663efbb4cfbc6696b50825d7f"
   },
   {
     "file": "app/database/tests/test_render_start.py",
     "sha256": "81e57011e6cdf7eb97f07d3533f556b090f37f004dd2bde1572b0808674710ec"
+  },
+  {
+    "file": "app/demo.py",
+    "sha256": "42d77d3dfee741cfece89dbbf2e20ac7ef5e6ddbb1b1f0b325aa8949b6f5fba8"
+  },
+  {
+    "file": "app/database/tests/test_demo.py",
+    "sha256": "15ef5f558eecc9bedd31eba5e0850a401d91ba336642039a44ed505da0e2a363"
+  },
+  {
+    "file": "app/web/demo.html",
+    "sha256": "80c5035f638ea4f66f065bbb8377f311ecd76ea25fe5fca0a60c2c2f8ef90a63"
+  },
+  {
+    "file": "app/web/demo.css",
+    "sha256": "65643896176690ffbdb39bc38bd8cee6e40a4e8db4249eb9906278b34046f6a9"
+  },
+  {
+    "file": "app/web/demo.js",
+    "sha256": "b5a5ef3c12752b5149d3f8afa3cac4665eb47bfc1f7ac33a31966511a763b7bd"
+  },
+  {
+    "file": "app/web/demo-nav.js",
+    "sha256": "78c8afff290a7d2bbe1c1d0081879f014ac3f1275f0ac11b3391db2c92f7119b"
   }
 ]

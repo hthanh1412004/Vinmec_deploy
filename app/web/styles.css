@@ -349,3 +349,6 @@ h1:focus, h1:focus-visible { outline: none; }
 /* mã khám: công ty cố định (điền sẵn từ danh sách công ty) */
 .co-dinh { min-height: 56px; display: flex; flex-direction: column; justify-content: center; padding: 8px 16px; border: 2px solid var(--line, #D5E2E0); border-radius: 12px; background: #F3F8F7; font-weight: 700; }
 .co-dinh small { font-weight: 500; color: #4F6563; font-size: 15px; }
+.demo-return { max-width: 834px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 8px 14px; background: #fff6e7; color: #715024; border: 1px solid #e0c9a5; font-size: 12px; }
+.demo-return a { color: #075f59; font-weight: 700; min-height: 28px; display: inline-flex; align-items: center; }
+@media (max-width: 680px) { .demo-return { font-size: 11px; padding: 5px 10px; } }

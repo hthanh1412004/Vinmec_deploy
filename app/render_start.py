@@ -58,6 +58,8 @@ def initialize(owner_url, role, password):
         if os.environ.get("KSK_COMPANY_CODE"):
             ensure_account(server, os.environ["KSK_COMPANY_USER"], os.environ["KSK_COMPANY_PASSWORD"],
                            "cong_ty", os.environ["KSK_COMPANY_CODE"])
+    import demo
+    demo.prepare(server)
 
 
 def main():

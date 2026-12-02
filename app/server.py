@@ -3148,7 +3148,7 @@ class Handler(BaseHTTPRequestHandler):
         cfg = doc_cau_hinh()
         ho_tro = cfg.get("ho_tro") or {"dien_thoai": "1900 xxxx", "gio_lam_viec": "[Thứ Hai – Thứ Bảy, 7:00 – 16:30]"}
         if path == "/api/quan-ly/thong-tin":                     # công khai: chỉ thông tin hỗ trợ cho màn đăng nhập
-            return self._json({"ho_tro": ho_tro})
+            return self._json({"ho_tro": ho_tro, "demo": os.environ.get("KSK_DEMO_MODE") == "1"})
         if path == "/api/quan-ly/toi":
             p = self._phien(cho_doi_mk=True)
             if not p:
