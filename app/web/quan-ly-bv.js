@@ -91,7 +91,9 @@ function bvView() {
     h('p', {}, h('strong', {}, 'Chưa tải được Excel: '), b.xuatLoi),
     h('button', { type: 'button', class: 'ico', 'aria-label': 'Đóng thông báo', onclick: () => { b.xuatLoi = ''; render(); } }, ic('x', 20, 2))) : null;
   const tbIn = thongBaoIn();                       // replaceChildren sẽ in chữ “null” nếu đưa null vào
-  return [header, h('main', {}, dau, ketQuaTim(), ...(loiXuat ? [loiXuat] : []), khungOh(), ds), ...(tbIn ? [tbIn] : [])];
+  const demoTip = S.demo ? h('p', { class: 'demo-doctor-tip', role: 'note' },
+    h('strong', {}, 'Thử ngay: '), 'bấm tên người khám để xem và sửa hồ sơ. Chọn “In phiếu” để tải Word hoặc “Tải Excel” để xem danh sách.') : null;
+  return [header, h('main', {}, dau, demoTip, ketQuaTim(), ...(loiXuat ? [loiXuat] : []), ...(S.demo ? [] : [khungOh()]), ds), ...(tbIn ? [tbIn] : [])];
 }
 
 // Ô mã: lọc ngay bảng đăng ký theo mã (gõ "4", "ks4", "KS-0004") hoặc theo họ tên; Enter tìm cả ở ngày khác.

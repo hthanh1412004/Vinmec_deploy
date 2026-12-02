@@ -269,7 +269,7 @@
   },
   {
     "file": "app/web/quan-ly-bv.js",
-    "sha256": "d2261dbe348436c74b7d5b65e19467ebe3ecc4a49a11a5e4d04cbadc31435a3d"
+    "sha256": "7317812f72a1b8c23c1242c230f19c68961086af5c68899cd1b4ddbd77b31c67"
   },
   {
     "file": "app/web/quan-ly-le.js",
@@ -277,7 +277,7 @@
   },
   {
     "file": "app/web/quan-ly.css",
-    "sha256": "6a17c39858a89f26eae756cf67e2d0545e7a3fefc689eb1b95f4fe3f3c1f4aca"
+    "sha256": "c9162726a555a71a66a0381986ab6dd8a28e8a979255a2be8f616ea58a2223eb"
   },
   {
     "file": "app/web/quan-ly.html",
