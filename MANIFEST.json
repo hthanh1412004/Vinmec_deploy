@@ -77,7 +77,7 @@
   },
   {
     "file": "app/asgi.py",
-    "sha256": "62149612af8f297ca59d4dbbcf084ec1c666bb36b2aaf502c2e0ea0b68cbcf79"
+    "sha256": "4de2f5f104c176c2740dbcf91147474c5fa545e30fdc22a8a5e3f2f08efd4a00"
   },
   {
     "file": "app/data/cau_hinh.json",
@@ -349,7 +349,7 @@
   },
   {
     "file": "RENDER.md",
-    "sha256": "fb2d3dbdd8c61d146e18e27a36e592d2578d56f09ff4cc25e760dba54d73dbab"
+    "sha256": "fc3a2220d10627d9d497cf6ebaa2fe921a9ea91494d732152ce7585aefe6cca9"
   },
   {
     "file": "app/render_start.py",
@@ -365,7 +365,7 @@
   },
   {
     "file": "app/database/tests/test_demo.py",
-    "sha256": "15ef5f558eecc9bedd31eba5e0850a401d91ba336642039a44ed505da0e2a363"
+    "sha256": "ac41b07384ffbd6cb72c640b0026b2334414b24ef290659cbad3223676a68ebf"
   },
   {
     "file": "app/web/demo.html",

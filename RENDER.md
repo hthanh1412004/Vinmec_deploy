@@ -10,7 +10,7 @@ Render tự sinh các bí mật qua `generateValue`. Không ghi chúng vào Git 
 
 ## Giao diện tự demo cho bác sĩ
 
-Blueprint bật `KSK_DEMO_MODE=1`. Trang chủ và `/demo` có hướng dẫn, nút vào vai trò bác sĩ (`bacsi.demo`), công ty (`nhansu.demo`) và đường dẫn tự khai với dữ liệu giả điền sẵn. Hai tài khoản này dùng phiên đăng nhập thông thường nhưng không yêu cầu nhập mật khẩu trên bản demo; không công khai mật khẩu của tài khoản quản trị. Trang `/quan-ly` cũng có nút đăng nhập nhanh và liên kết quay lại hướng dẫn.
+Blueprint bật `KSK_DEMO_MODE=1`. URL gốc hiển thị trang đăng nhập như `/quan-ly`, có nút đăng nhập nhanh và liên kết hướng dẫn. Trang `/demo` có hướng dẫn, nút vào vai trò bác sĩ (`bacsi.demo`), công ty (`nhansu.demo`) và đường dẫn tự khai với dữ liệu giả điền sẵn. Hai tài khoản này dùng phiên đăng nhập thông thường nhưng không yêu cầu nhập mật khẩu trên bản demo; không công khai mật khẩu của tài khoản quản trị. Các link mời `/?m=...` tiếp tục mở phiếu khai báo.
 
 Lần đầu bật demo, hệ thống thêm ba người khám giả thuộc VINFAST: một bản khai đã xác nhận gói cơ bản để tải phiếu, một bản khai chờ xác nhận và một lời mời để tự khai thử. Khởi động lại giữ nguyên những thao tác đã thực hiện, không xóa dữ liệu hay đặt lại hồ sơ. Đây là không gian dùng chung, không nhập thông tin người bệnh thật. Khi chuyển sang dùng thật, đặt `KSK_DEMO_MODE=0` và dùng DB mới: các API đăng nhập nhanh đóng mặc định khi không có cờ bật demo.
 

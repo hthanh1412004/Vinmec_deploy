@@ -26,13 +26,15 @@ class DemoTests(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertEqual(self.execute(method, path, b'{"vai_tro":"bac_si"}')[0], 404)
 
-    def test_root_only_changes_in_demo_mode(self):
-        with patch.dict(os.environ, {"KSK_DEMO_MODE": "1"}):
-            status, _, body = self.execute("GET", "/")
-            self.assertEqual(status, 200)
-            self.assertIn(b"demo.js", body)
-        with patch.dict(os.environ, {"KSK_DEMO_MODE": "0"}):
-            self.assertIn(b'app.js', self.execute("GET", "/")[2])
+    def test_root_serves_management_page(self):
+        for mode in ("0", "1"):
+            with self.subTest(mode=mode), patch.dict(os.environ, {"KSK_DEMO_MODE": mode}):
+                status, _, body = self.execute("GET", "/")
+                self.assertEqual(status, 200)
+                self.assertIn(b"quan-ly.js", body)
+                status, _, body = asgi.execute({"method": "GET", "path": "/", "query_string": b"m=sample-invitation", "headers": [], "client": ("203.0.113.5", 1234)}, b"")
+                self.assertEqual(status, 200)
+                self.assertIn(b'app.js', body)
 
     def test_quick_login_rejects_cross_origin(self):
         handler, server = Mock(), Mock()

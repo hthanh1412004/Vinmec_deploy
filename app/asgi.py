@@ -29,7 +29,9 @@ class WebHandler(server.Handler):
                     return self._json(record) if not errors else self._json({"loi": "Mẫu chưa sẵn sàng"}, 503)
                 return self._json({"loi": "Không có phiếu mẫu này"}, 404)
             return self._json({"loi": "Không tìm thấy"}, 404)
-        if demo.enabled() and (url.path in ("/demo", "/demo/") or (url.path == "/" and not url.query)):
+        if (url.path == "/" and not any(key in parse_qs(url.query) for key in ("m", "cty", "le", "k"))) or url.path in ("/quanly", "/quanly/"):
+            return self._static("/quan-ly.html")
+        if demo.enabled() and url.path in ("/demo", "/demo/"):
             return self._static("/demo.html")
         if url.path in ("/demo", "/demo/"):
             return self._json({"loi": "Không tìm thấy"}, 404)
