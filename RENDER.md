@@ -1,0 +1,24 @@
+# Deploy bản demo lên Render
+
+[Deploy Blueprint](https://render.com/deploy?repo=https://github.com/hthanh1412004/Vinmec_deploy)
+
+Đăng nhập Render, mở liên kết trên, chọn repo/nhánh `main`, kiểm tra hai tài nguyên `vinmec-web` và `vinmec-db`, rồi deploy. Blueprint dùng gói **Free** ở Singapore cho cả hai tài nguyên. Nếu tài khoản đã có dịch vụ cùng tên, kiểm tra kỹ trước khi áp dụng; Render có thể liên kết tài nguyên hiện có theo tên.
+
+`render_start.py` chạy migration, tạo/cấp quyền role `ksk_app`, kiểm tra khóa, seed danh mục khi DB mới và tạo tài khoản bệnh viện nếu chưa tồn tại. Sau đó Uvicorn chạy bằng kết nối role app, một worker. Migration được chạy lúc start vì gói Free không có pre-deploy command. Owner URL và mật khẩu bootstrap được gỡ khỏi môi trường tiến trình web trước khi chạy Uvicorn; cấu hình gốc vẫn nằm trong Render Environment.
+
+Render tự sinh các bí mật qua `generateValue`. Không ghi chúng vào Git hoặc log. Sau khi deploy:
+
+1. Mở URL của `vinmec-web`; `/healthz` phải trả `{"status":"ok"}`.
+2. Trong Render → `vinmec-web` → Environment, lấy `KSK_ADMIN_PASSWORD` để đăng nhập `/quan-ly` bằng tên `benhvien.admin`. Đổi mật khẩu trong ứng dụng; restart không đặt lại mật khẩu tài khoản đã tồn tại.
+3. Sao lưu riêng `KSK_KHOA_DU_LIEU`, `KSK_KHOA_ID` và bí mật DB. Không sinh lại khóa khi DB đã có dữ liệu. Mất khóa sẽ không giải mã được dữ liệu.
+4. Tài khoản công ty demo là `quanly.demo`, thuộc `VINFAST`; mật khẩu nằm ở `KSK_COMPANY_PASSWORD` trong Environment. Đăng nhập tài khoản này để thêm danh sách khám, lấy mã mời và thử khai báo khách đoàn. Restart không đặt lại mật khẩu đã đổi. Để tạo thêm tài khoản công ty, chạy `python tools/tao_tai_khoan.py` trong môi trường có `DATABASE_URL` của role app và cùng khóa mã hóa. Gói Free không có SSH/shell; có thể dùng máy quản trị với kết nối DB ngoài được cho phép, hoặc nâng gói để dùng Render Shell.
+
+URL công khai tự lấy từ `RENDER_EXTERNAL_URL`. Nếu dùng tên miền riêng, đặt `KSK_PUBLIC_URL` đúng URL HTTPS của tên miền đó; app chỉ chấp nhận Host đã cấu hình. Health check không bị ràng buộc Host.
+
+Múi giờ container là `Asia/Ho_Chi_Minh`. Mặc định vẫn chỉ tin proxy localhost; kiểm tra địa chỉ proxy Render và đặt `FORWARDED_ALLOW_IPS` phù hợp nếu cần nhận IP khách chính xác. Khi chưa cấu hình, giới hạn tần suất có thể gộp nhiều khách theo IP proxy. Không đặt `*` trên cổng có thể truy cập trực tiếp từ nguồn không tin cậy.
+
+DB chỉ cho kết nối nội bộ Render (`ipAllowList: []`). Web chạy 1 instance/1 worker; phiên mất khi restart. Chọn tải Excel/Word về máy: file lưu trong container sẽ mất khi restart/redeploy. Không có persistent disk trong Blueprint này.
+
+Đây là cấu hình demo: web Free ngủ sau 15 phút không có truy cập; PostgreSQL Free hết hạn sau 30 ngày, không có backup tự động. Danh mục mẫu có gói/giá giả lập. Không dùng cấu hình này để lưu dữ liệu bệnh nhân thật. RPA OH, in trực tiếp bằng Word, kiosk và luồng QR khách lẻ vẫn cần server Windows tại viện.
+
+Tài liệu chính thức: [Blueprint](https://render.com/docs/blueprint-spec), [biến môi trường](https://render.com/docs/environment-variables), [giới hạn Free](https://render.com/docs/free).

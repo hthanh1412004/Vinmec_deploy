@@ -325,11 +325,11 @@
   },
   {
     "file": "Dockerfile",
-    "sha256": "9f173eeab21ef82daddffd421f66570aa83a17db35dabf43d00d6a8a115fe24f"
+    "sha256": "8c2a8a8d4d62a033a5081ad8175c4583e7bbbbb0542eff1f66351cf2a63b7a02"
   },
   {
     "file": "README.md",
-    "sha256": "5204dfa4fa95f4726cc1a997945b82e634196466c2c6d71a8b6fbda11ed74a7f"
+    "sha256": "89cc42a5b3b3c43a181dbc0a2149b8093aca42414af29ea6e824a1ca6de93eaa"
   },
   {
     "file": "requirements-windows.txt",
@@ -342,5 +342,21 @@
   {
     "file": "WINDOWS.md",
     "sha256": "067f409bd4a63823b10e2f0fccc8afc7e9afacb4f7e85aad5239a146a399af6d"
+  },
+  {
+    "file": "render.yaml",
+    "sha256": "54e7318892d1b1eca34aeb346785c66429d88f6693a4345e10f05a0c192f4fd1"
+  },
+  {
+    "file": "RENDER.md",
+    "sha256": "632fd588ca2047d205a8a9ccf22d9228a5c23116cc90275e24a3edffb2cafdd2"
+  },
+  {
+    "file": "app/render_start.py",
+    "sha256": "ca1f9f6049177bbf8b3524ab5b8c233c9a4c757a6d9de4cb724a4aa93481ccb5"
+  },
+  {
+    "file": "app/database/tests/test_render_start.py",
+    "sha256": "81e57011e6cdf7eb97f07d3533f556b090f37f004dd2bde1572b0808674710ec"
   }
 ]

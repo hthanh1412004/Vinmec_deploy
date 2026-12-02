@@ -2,6 +2,10 @@
 
 Thư mục này là mã nguồn để tạo repo mới: copy **toàn bộ nội dung**, gồm cả file bắt đầu bằng dấu chấm, rồi `git init` trong repo đích. Không có `.git`, dữ liệu cá nhân, tài khoản đang dùng, khóa mã hóa, ảnh/video demo hoặc bản OH mô phỏng trong gói.
 
+## Deploy Render
+
+Cấu hình demo có sẵn trong `render.yaml`: web Docker + PostgreSQL Free, tự khởi tạo DB và tài khoản bệnh viện. Xem [hướng dẫn Render](RENDER.md).
+
 ## Cấu trúc
 
 ```text

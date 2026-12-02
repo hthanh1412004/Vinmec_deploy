@@ -1,0 +1,48 @@
+# Demo deployment. Free Postgres expires after 30 days.
+services:
+  - type: web
+    name: vinmec-web
+    runtime: docker
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python render_start.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: MIGRATION_DATABASE_URL
+        fromDatabase:
+          name: vinmec-db
+          property: connectionString
+      - key: KSK_APP_DB_ROLE
+        value: ksk_app
+      - key: KSK_APP_DB_PASSWORD
+        generateValue: true
+      - key: KSK_KHOA_DU_LIEU
+        generateValue: true
+      - key: KSK_KHOA_ID
+        value: primary-v1
+      - key: KSK_ADMIN_USER
+        value: benhvien.admin
+      - key: KSK_ADMIN_PASSWORD
+        generateValue: true
+      - key: KSK_COMPANY_CODE
+        value: VINFAST
+      - key: KSK_COMPANY_USER
+        value: quanly.demo
+      - key: KSK_COMPANY_PASSWORD
+        generateValue: true
+      - key: PORT
+        value: "8000"
+      - key: TZ
+        value: Asia/Ho_Chi_Minh
+
+databases:
+  - name: vinmec-db
+    databaseName: ksk
+    user: ksk_owner
+    region: singapore
+    plan: free
+    postgresMajorVersion: "18"
+    ipAllowList: []
