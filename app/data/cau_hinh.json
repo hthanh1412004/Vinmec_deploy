@@ -1,0 +1,196 @@
+{
+  "dot_kham": "Khám sức khỏe định kỳ năm 2026",
+  "tien_to_ma": "KS",
+  "tien_to_ma_le": "KL",
+  "doi_tuong_kham": [
+    {
+      "ma": "hoc_sinh",
+      "ten": "Học sinh, sinh viên",
+      "nghe_nghiep": "Học sinh/Sinh viên",
+      "ly_do_kham": "Khám sức khỏe cho học sinh, sinh viên"
+    },
+    {
+      "ma": "lao_dong",
+      "ten": "Người lao động",
+      "nhap_nghe": true,
+      "ly_do_kham": "Khám sức khỏe cho người đi làm"
+    },
+    {
+      "ma": "cao_tuoi",
+      "ten": "Người nghỉ hưu, người cao tuổi",
+      "ly_do_kham": "Khám sức khỏe người cao tuổi"
+    },
+    {
+      "ma": "khac",
+      "ten": "Khác",
+      "ly_do_kham": ""
+    }
+  ],
+  "goi_kham_le": [
+    {
+      "ma": "TQ-CB",
+      "ten": "Gói tổng quát cơ bản (giả lập)",
+      "mo_ta": "Dữ liệu mẫu, chờ khoa xác nhận danh mục và giá.",
+      "gia": "1.500.000 đ (giả lập)",
+      "mau_phieu": "coban"
+    },
+    {
+      "ma": "TQ-NC",
+      "ten": "Gói tổng quát nâng cao (giả lập)",
+      "mo_ta": "Dữ liệu mẫu, chờ khoa xác nhận danh mục và giá.",
+      "gia": "3.200.000 đ (giả lập)",
+      "mau_phieu": "tieuchuan"
+    }
+  ],
+  "cong_ty": [
+    {
+      "ma": "VINDYNAMIC",
+      "ten": "Vindynamic"
+    },
+    {
+      "ma": "VINCOM",
+      "ten": "Vincom"
+    },
+    {
+      "ma": "VINCONS",
+      "ten": "Vincons"
+    },
+    {
+      "ma": "VINSCHOOL",
+      "ten": "Vinschool"
+    },
+    {
+      "ma": "VINFAST",
+      "ten": "Vinfast"
+    },
+    {
+      "ma": "VINROBOTICS",
+      "ten": "VinRobotics"
+    }
+  ],
+  "noi_cap_cccd": [
+    "Cục Cảnh sát quản lý hành chính về trật tự xã hội",
+    "Bộ Công an"
+  ],
+  "dan_toc": [
+    "Kinh",
+    "Tày",
+    "Thái",
+    "Hoa",
+    "Khmer",
+    "Mường",
+    "Nùng",
+    "H'Mông",
+    "Dao",
+    "Gia Rai",
+    "Ê Đê",
+    "Ba Na",
+    "Xơ Đăng",
+    "Sán Chay",
+    "Cơ Ho",
+    "Chăm",
+    "Sán Dìu",
+    "Hrê",
+    "Ra Glai",
+    "Mnông",
+    "Thổ",
+    "Xtiêng",
+    "Khơ Mú",
+    "Bru - Vân Kiều",
+    "Cơ Tu",
+    "Giáy",
+    "Tà Ôi",
+    "Mạ",
+    "Giẻ Triêng",
+    "Co",
+    "Chơ Ro",
+    "Xinh Mun",
+    "Hà Nhì",
+    "Chu Ru",
+    "Lào",
+    "La Chí",
+    "Kháng",
+    "Phù Lá",
+    "La Hủ",
+    "La Ha",
+    "Pà Thẻn",
+    "Lự",
+    "Ngái",
+    "Chứt",
+    "Lô Lô",
+    "Mảng",
+    "Cờ Lao",
+    "Bố Y",
+    "Cống",
+    "Si La",
+    "Pu Péo",
+    "Rơ Măm",
+    "Brâu",
+    "Ơ Đu"
+  ],
+  "benh_gia_dinh": [
+    "Truyền nhiễm",
+    "Tim mạch",
+    "Đái tháo đường",
+    "Lao",
+    "Hen phế quản",
+    "Ung thư",
+    "Động kinh",
+    "Rối loạn tâm thần"
+  ],
+  "tien_su_ban_than": {
+    "cau_hoi": [
+      "Có bệnh hay bị thương trong 5 năm qua",
+      "Có bệnh thần kinh hay bị thương ở đầu",
+      "Bệnh mắt hoặc giảm thị lực (trừ trường hợp đeo kính thuốc)",
+      "Bệnh ở tai, giảm sức nghe hoặc thăng bằng",
+      "Bệnh ở tim, hoặc nhồi máu cơ tim, các bệnh tim mạch khác",
+      "Phẫu thuật can thiệp tim - mạch (thay van, bắc cầu nối, tạo hình mạch, máy tạo nhịp, đặt stent mạch, ghép tim)",
+      "Tăng huyết áp",
+      "Khó thở",
+      "Bệnh phổi, hen, khí phế thũng, viêm phế quản mạn tính",
+      "Bệnh thận, lọc máu",
+      "Nghiện rượu, bia",
+      "Đái tháo đường hoặc kiểm soát tăng đường huyết",
+      "Bệnh tâm thần",
+      "Mất ý thức, rối loạn ý thức",
+      "Ngất, chóng mặt",
+      "Bệnh tiêu hóa",
+      "Rối loạn giấc ngủ, ngừng thở khi ngủ, ngủ rũ ban ngày, ngáy to",
+      "Tai biến mạch máu não hoặc liệt",
+      "Bệnh hoặc tổn thương cột sống",
+      "Sử dụng rượu thường xuyên, liên tục",
+      "Sử dụng ma túy và chất gây nghiện",
+      "Bệnh khác"
+    ],
+    "nhom": [
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        18,
+        22
+      ]
+    ],
+    "cau_benh_khac": 22
+  },
+  "rpa_giay_moi_o": 1,
+  "cho_mat_khau_rong": false,
+  "ho_tro": {
+    "dien_thoai": "1900 xxxx",
+    "gio_lam_viec": "[Thứ Hai – Thứ Bảy, 7:00 – 16:30]"
+  },
+  "dia_chi_cong_khai": "",
+  "zalo": {
+    "che_do": "chua_tich_hop"
+  }
+}

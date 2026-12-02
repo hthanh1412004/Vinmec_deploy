@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E8A82">
+<meta name="robots" content="noindex, nofollow">
+<title>Quét mã vạch đăng ký khám</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  #app { max-width: 560px; gap: 14px; padding: 16px; }
+  .dau { display: flex; align-items: center; gap: 12px; }
+  .dau img { height: 52px; width: auto; }
+  h1 { margin: 0; font-size: 22px; line-height: 30px; }
+  p { margin: 0; }
+  .khung { position: relative; background: #12302D; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .khung video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .khung .vach { position: absolute; left: 8%; right: 8%; top: 50%; height: 3px; background: #F2B705; }
+  .bao { padding: 14px 16px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-weight: 600; }
+  .bao.ok { border-color: #2E7D46; background: #EAF7EE; font-size: 26px; text-align: center; }
+  .bao.loi { border-color: var(--err); color: var(--err); }
+  .nut { min-height: 56px; border: 0; border-radius: 14px; background: var(--teal); color: #fff; font-weight: 700; padding: 0 18px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .nut.phu { background: #fff; color: var(--teal-dark); border: 2px solid var(--teal); }
+  label { font-weight: 600; font-size: 18px; }
+  form { display: flex; gap: 8px; }
+  form input { flex: 1; min-width: 0; height: 56px; padding: 0 14px; border: 2px solid var(--line-input); border-radius: 12px; text-transform: uppercase; }
+  .an-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="dau"><img src="logo-vinmec.png" alt="Vinmec"><h1>Quét mã vạch đăng ký khám</h1></div>
+  <p id="bao" class="bao" role="status" aria-live="assertive">Đang mở camera…</p>
+  <div id="khung" class="khung" hidden><video id="video" playsinline muted></video><div class="vach" aria-hidden="true"></div></div>
+  <button type="button" id="bat" class="nut" hidden>Bật camera quét</button>
+  <label class="nut phu" for="anh">Chụp ảnh mã vạch</label>
+  <input type="file" id="anh" class="an-file" accept="image/*" capture="environment">
+  <label for="ma">Hoặc gõ mã đăng ký</label>
+  <form id="tay"><input id="ma" type="text" placeholder="KS-0004" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" class="nut">Gửi</button></form>
+</main>
+<noscript>Cần bật JavaScript để quét mã vạch.</noscript>
+<script src="quet.js"></script>
+</body>
+</html>

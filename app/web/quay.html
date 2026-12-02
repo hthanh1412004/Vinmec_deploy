@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quét mã để khai báo khám sức khỏe</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #12302D; background: #F6FAF9; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 20px; padding: 18px 32px; background: #fff; border-bottom: 1px solid #D3E2E0; }
+  header img { height: 56px; }
+  header h1 { margin: 0; font-size: 30px; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px 48px; }
+  .ma { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .khung { background: #fff; border: 4px solid #0E8A82; border-radius: 24px; padding: 20px; width: min(70vh, 100%); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+  .khung canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+  .dem { font-size: 22px; color: #3F5A57; }
+  .huong-dan h2 { font-size: 40px; margin: 0 0 24px; line-height: 1.25; }
+  .huong-dan ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .huong-dan li { display: flex; gap: 16px; align-items: flex-start; font-size: 26px; line-height: 1.4; }
+  .huong-dan li b { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #0E8A82; color: #fff; display: grid; place-items: center; font-size: 24px; }
+  .ghi { margin-top: 24px; font-size: 20px; color: #3F5A57; }
+  .loi { grid-column: 1 / -1; background: #FFF3E6; border: 2px solid #C2570C; border-radius: 16px; padding: 24px; font-size: 24px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 16px; } .huong-dan h2 { font-size: 30px; } .huong-dan li { font-size: 20px; } }
+</style>
+</head>
+<body>
+<header><img src="logo-vinmec.png" alt="Vinmec"><h1>Khám sức khỏe tổng quát</h1></header>
+<main id="man">
+  <section class="ma" aria-label="Mã QR khai báo">
+    <div class="khung" id="khung"><p role="status">Đang tạo mã…</p></div>
+    <p class="dem" id="dem" role="status" aria-live="polite"></p>
+  </section>
+  <section class="huong-dan">
+    <h2>Quét mã QR bằng điện thoại để tự khai báo thông tin khám</h2>
+    <ol>
+      <li><b>1</b><span>Kết nối Wi-Fi của bệnh viện, mở camera điện thoại và quét mã QR bên cạnh.</span></li>
+      <li><b>2</b><span>Điền thông tin theo hướng dẫn (khoảng 5–10 phút), kiểm tra kỹ họ tên và số CCCD.</span></li>
+      <li><b>3</b><span>Đưa mã vạch trên điện thoại cho lễ tân để xác nhận gói khám.</span></li>
+    </ol>
+    <p class="ghi">Mỗi mã chỉ dùng cho một người và tự đổi sau mỗi phút. Khách dưới 18 tuổi cần người giám hộ khai cùng.</p>
+  </section>
+</main>
+<script src="qr.js"></script>
+<script src="quay.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+**/runtime
+**/*.db
+**/*.db-*
+**/khoa_du_lieu.bin
+**/tai_khoan.json
+**/web bung
+**/screen-app
+**/*.mp4
+**/*.log

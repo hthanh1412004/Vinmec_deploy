@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+runtime/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.log
+khoa_du_lieu.bin*
+tai_khoan.json*
+app/data/*
+!app/data/cau_hinh.json
+app/web bung/
+app/RPA/runtime/
+phieu_in/
+*.xlsx
+*.xlsm
+*.mp4

@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: ksk
+      POSTGRES_USER: ksk_owner
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?Dien POSTGRES_OWNER_PASSWORD trong .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ksk_owner -d ksk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Dien URL cua role app}
+      KSK_KHOA_DU_LIEU: ${KSK_KHOA_DU_LIEU:?Dien khoa ma hoa}
+      KSK_KHOA_ID: ${KSK_KHOA_ID:-primary-v1}
+      KSK_DONG_Y_PHIEN_BAN: ${KSK_DONG_Y_PHIEN_BAN:-prototype-v1}
+      KSK_PUBLIC_URL: ${KSK_PUBLIC_URL:?Dien URL HTTPS cong khai}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app_data:/var/lib/ksk
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  migrate:
+    profiles: ["tools"]
+    build: .
+    command: ["python", "database/migrate.py"]
+    environment:
+      DATABASE_URL: ${MIGRATION_DATABASE_URL:?Dien URL cua role owner}
+      KSK_APP_DB_PASSWORD: ${KSK_APP_DB_PASSWORD:?Dien mat khau role app}
+      KSK_APP_DB_ROLE: ${KSK_APP_DB_ROLE:-ksk_app}
+      KSK_KHOA_DU_LIEU: ${KSK_KHOA_DU_LIEU:?Dien khoa ma hoa}
+      KSK_KHOA_ID: ${KSK_KHOA_ID:-primary-v1}
+      KSK_PUBLIC_URL: ${KSK_PUBLIC_URL:?Dien URL HTTPS cong khai}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  app_data:

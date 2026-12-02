@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B7A73">
+<title>Tự in phiếu khám sức khỏe</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="kiosk.css">
+</head>
+<body>
+<header class="dau">
+  <img class="logo" src="logo-vinmec.png" alt="Vinmec">
+  <p class="ten">Tự in phiếu khám sức khỏe</p>
+  <p class="gio" id="gio" aria-hidden="true"></p>
+</header>
+<main id="man" aria-live="polite"></main>
+<!-- Máy quét mã vạch USB gõ mã rồi Enter vào ô này (luôn được giữ tiêu điểm, không hiện trên màn hình) -->
+<input id="quet" class="an" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã đăng ký (máy quét)">
+<iframe id="khung-in" class="an" title="Phiếu in" tabindex="-1"></iframe>
+<noscript>Cần bật JavaScript.</noscript>
+<script src="kiosk.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+[
+  {
+    "file": "app/In_Phieu/Mau/Nam_CoBan.docx",
+    "sha256": "50d2fd4718e21322c8c3651f63fb837559fa19fe422c313616ebac35f19941ed"
+  },
+  {
+    "file": "app/In_Phieu/Mau/Nam_TieuChuan.docx",
+    "sha256": "72eedb5d4935f05588650c1249aaa4f65a525a15548bf6b5b8b0f9e43c8c04d1"
+  },
+  {
+    "file": "app/In_Phieu/Mau/Nu_CoBan.docx",
+    "sha256": "da28d429ed58a4b2fb6e8ee7fd9bce8e75a09ef4f982d6553c7f685070d394aa"
+  },
+  {
+    "file": "app/In_Phieu/Mau/Nu_TieuChuan.docx",
+    "sha256": "1248083f8ca83a27a9b40a66ff5b2f8039896bf62790222045b58c23ea19200c"
+  },
+  {
+    "file": "app/In_Phieu/dia_chi_moi.py",
+    "sha256": "27ee619de12c9f36c438e8204fe351dc45976a3e9ce0dd69514f68daf9268a1c"
+  },
+  {
+    "file": "app/In_Phieu/fill.py",
+    "sha256": "f4de7873c0deeae42176b9f19bc0587b3b13feea98f42b1db3ba883531f81430"
+  },
+  {
+    "file": "app/RPA/config/column-mapping.json",
+    "sha256": "1e2ac48d4ead234179c4b7e76a5d2f48855a984d1a61922e5c0990d366564100"
+  },
+  {
+    "file": "app/RPA/rpa_tool/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "app/RPA/rpa_tool/app.py",
+    "sha256": "419245af66c5d2422b6f12fc5ecfdddc1491e23f94352eaa1b01dfdbe90883f0"
+  },
+  {
+    "file": "app/RPA/rpa_tool/audit_trail.py",
+    "sha256": "b28c101ba44f2efe74d11a0808792dfe35e7840812e7f2f263c55453d09a95c8"
+  },
+  {
+    "file": "app/RPA/rpa_tool/contracts.py",
+    "sha256": "83de3e1c1fbfc37408167ea5870bd15b2c0699ae92705eecb9313d4168867811"
+  },
+  {
+    "file": "app/RPA/rpa_tool/hau_kiem.py",
+    "sha256": "39074d72b0e2ebbefd7e62263376aceebd5098ed46931d222ee3ff190fb9237a"
+  },
+  {
+    "file": "app/RPA/rpa_tool/journal.py",
+    "sha256": "5873f72cfc61fd5ec36c307ae0828af6cc689ca45543c9fa2d0332ec49dad405"
+  },
+  {
+    "file": "app/RPA/rpa_tool/ohdemo_engine.py",
+    "sha256": "a3462444a30c641dc8588599748f7db6f643a1537f940cb0b01786f47cd28e64"
+  },
+  {
+    "file": "app/RPA/rpa_tool/runner.py",
+    "sha256": "ce7c724820d3fdbad9e5a937de198b43862cc7a7a2232c99b3474754cc21323e"
+  },
+  {
+    "file": "app/RPA/shared/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "app/RPA/shared/excel.py",
+    "sha256": "3b703fceec06d16797a26e8a09cfb145c96e0815b05ca026123a55f7caf48ff3"
+  },
+  {
+    "file": "app/RPA/shared/identity.py",
+    "sha256": "b3712850011395fac283ea33477abc6a4fde56fe5b1bf38924326f7ab426d94d"
+  },
+  {
+    "file": "app/RPA/shared/paths.py",
+    "sha256": "ec01209faf0f2d9deafa091549f3fab5d839c1d3e18b68ce18c861221d3f6cdb"
+  },
+  {
+    "file": "app/asgi.py",
+    "sha256": "0f8985614a215646efb3c3f5a87844b998314b86a85039207e027dc9519d996c"
+  },
+  {
+    "file": "app/data/cau_hinh.json",
+    "sha256": "cd82ba278a9f72cfea917872afc55d17215621ef545479659a2bfa741e8893b2"
+  },
+  {
+    "file": "app/database/README.md",
+    "sha256": "39479375d84d5ebac2d309d8b7675e29065da2ef17cab4b0b8fa65ddc96894f7"
+  },
+  {
+    "file": "app/database/__init__.py",
+    "sha256": "644faff703b14639763555844a52f95f934a9685495da2384a942830f6bcc9ba"
+  },
+  {
+    "file": "app/database/grant_app.sql",
+    "sha256": "ef16112531a25e68686da6e528743be77b2c11e08fc34ad329be3e4a653dcef3"
+  },
+  {
+    "file": "app/database/manage.py",
+    "sha256": "2f3c1dc41f5ccd300ad08a89c91317d38997226359942dba6bb9a58bba7eda4c"
+  },
+  {
+    "file": "app/database/migrate.py",
+    "sha256": "e568f4a2ef79bc00ea8148838b3bf0041a7b14f2ca9a5b7b02cca5883ccc16de"
+  },
+  {
+    "file": "app/database/migrations/0001_khoi_tao.sql",
+    "sha256": "f2e5ca63d474acf027615f0bc77a5ae2f52265e71ff01c4cd0365f7a1fa1fad1"
+  },
+  {
+    "file": "app/database/migrations/0002_ket_noi_app.sql",
+    "sha256": "6fad9af3ee8887526567abd2a60509c06c86c78b6196230f5f27511bb82f1951"
+  },
+  {
+    "file": "app/database/postgres.py",
+    "sha256": "8072bd4ca39e0ef0eeefd802c52394a4249684eddb959f394465f5c72afc87a0"
+  },
+  {
+    "file": "app/database/provision.py",
+    "sha256": "277730d31d9589b7c32573a588ca0e25748889bfe659cc0cf4c2c614244e5033"
+  },
+  {
+    "file": "app/database/requirements.txt",
+    "sha256": "bfaaa83e718f1e325d7e34ab54f7ff4b4827373de39b3e26f82e1224ff518c05"
+  },
+  {
+    "file": "app/database/tests/constraints.sql",
+    "sha256": "b06c32eeba51fe78af7cfb535d291d6c9e17e05617b28c9473be68c42b8e2359"
+  },
+  {
+    "file": "app/database/tests/test_migrate.py",
+    "sha256": "f9c9cc39e364a77adcced09b9129e717e826ad391f873bc781d109956150f038"
+  },
+  {
+    "file": "app/database/tests/test_postgres.py",
+    "sha256": "022b9fe6b0edcd78ca4e7b7989e06ad3408b0aae03424152ec31cabea49055ba"
+  },
+  {
+    "file": "app/mapping địa chỉ/du-lieu/LICENSE",
+    "sha256": "d5b8144e99b869c3e1f30d7c12374aeda76f832280ee5b0b1ea1434f57b3c563"
+  },
+  {
+    "file": "app/mapping địa chỉ/du-lieu/tat-ca.csv",
+    "sha256": "f4e0dd6079e2517ddaa73fd9b93693cf65fcd33cb3c2103497b1c9d487f459c3"
+  },
+  {
+    "file": "app/mapping địa chỉ/du-lieu/tinh-63-sang-34.csv",
+    "sha256": "5d646ecf2a445d8a36d90d4c7a49c23554c69b86158a93285eedd0b665bb01cf"
+  },
+  {
+    "file": "app/server.py",
+    "sha256": "9078e51b1c07376aa81114bded61594c4bca676f395ef59e9badc8d38e34ab55"
+  },
+  {
+    "file": "app/tools/dien_phieu.py",
+    "sha256": "f33f98092d12d6e1b09a59d581487f0d004cc5e37e2d649b42da7213eceeaf9b"
+  },
+  {
+    "file": "app/tools/ma_hoa_du_lieu.py",
+    "sha256": "a853659691fb09741adea41e3c0db660a1fa11ae622c04458d3d759e0fc4c111"
+  },
+  {
+    "file": "app/tools/mo_kiosk.cmd",
+    "sha256": "6534f17c2f1515d16248039e8909e18af7bd01577b6b94778637ef558c47876f"
+  },
+  {
+    "file": "app/tools/rpa_web.py",
+    "sha256": "4c4ee35c3b7c97bd4dfaebb22ca09936c34c6d130099ac88bc754ba60648863c"
+  },
+  {
+    "file": "app/tools/tao_tai_khoan.py",
+    "sha256": "3142a2bc3101e00bd723f6b7a381eccdf7bccc8295bcd46dff3c95fc1f416da5"
+  },
+  {
+    "file": "app/tools/xuat_cho_rpa.py",
+    "sha256": "bbfc40406fe4b3f7b52d785f9a9912e5a5bd8ce98aa2df9a9da6e761a3ccf0f2"
+  },
+  {
+    "file": "app/tools/xuat_nhat_ky_oh.py",
+    "sha256": "5f11dbd6dc6eaef3827f7cc923cb7de3eb0501d47e853a20e46f153939574f6a"
+  },
+  {
+    "file": "app/web/app.js",
+    "sha256": "082f52ec3e2fc472214568205a791624690ebfb619f3ff69b453d020f9563fa6"
+  },
+  {
+    "file": "app/web/barcode.js",
+    "sha256": "9d32e487d45c4bb5d5df024d679974ea5a6f11e362417e1b6d4e0200ea471410"
+  },
+  {
+    "file": "app/web/fonts.css",
+    "sha256": "c4c43071e36083d7022eb7cfdd7e7c60c636f4122ffdd9d53fdbe494c39d611c"
+  },
+  {
+    "file": "app/web/fonts/LICENSE.txt",
+    "sha256": "69a6d0d8251a32f579895842a02c71ee57b40bbfa435a4a534bbc0bcef919f6b"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-400-latin-ext.woff2",
+    "sha256": "f7a2811e471c2973a1179ce39da3ad6bb8082381aa8d1535ccfcbc3d6d78a052"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-400-latin.woff2",
+    "sha256": "03d1b589cff172e1a670b3573e731d3380bc326f80cf83b0d3504e3188e2e074"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-400-vietnamese.woff2",
+    "sha256": "dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-500-latin-ext.woff2",
+    "sha256": "947d592eb7676914507ff68fc11fcf2cfdecd6ebaf0fa2af6047f66a63ea7d0f"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-500-latin.woff2",
+    "sha256": "b621f77d35f777023aa11ca524462d511b4b28a813adbc0e9d15a10fc61dfe4e"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-500-vietnamese.woff2",
+    "sha256": "86341610cbe907eecf461c9159c168d5efb52bb1a33963813a08f520555d8e66"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-600-latin-ext.woff2",
+    "sha256": "20cc75daeaaaa0fa8af2b616b2de2b2900f0ce14ae8e9faa47d272cedd93827f"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-600-latin.woff2",
+    "sha256": "9503dec2a7c532c8331e9600bcafea287a4fd208573b8668d85ab8d8de1863c7"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-600-vietnamese.woff2",
+    "sha256": "97658c6f9a384f29a3005c3d96e2a0d1c810192cf68979071c290f5a377a9f99"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-700-latin-ext.woff2",
+    "sha256": "33d57e5bd840b03921568e08d2be1082d453e55f1ba55f421e41a1aa54e12601"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-700-latin.woff2",
+    "sha256": "a193dd87699bd2e18ddf72dc271493ea82a23dad9f5c334d9f2a257b1e05fc30"
+  },
+  {
+    "file": "app/web/fonts/be-vietnam-pro-700-vietnamese.woff2",
+    "sha256": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6"
+  },
+  {
+    "file": "app/web/index.html",
+    "sha256": "9ae12045039ce293c63dd87240911bd3fa3c6c01365f0ece05e010a1a0892283"
+  },
+  {
+    "file": "app/web/kiosk.css",
+    "sha256": "22f23e16147daaa2eab2d69b9f2b850e4ef968922582c46a8416b05b7df778c3"
+  },
+  {
+    "file": "app/web/kiosk.html",
+    "sha256": "0c0a4b2110a143c983b188294a2cec804edaaba0855c3d6712e53bf917608902"
+  },
+  {
+    "file": "app/web/kiosk.js",
+    "sha256": "5029a8a2943470207be57f49f6c6364606265c15da19cc4f4009ef631ae85b51"
+  },
+  {
+    "file": "app/web/logo-vinmec.png",
+    "sha256": "7400b565a0f1904fe4cc1d0c1505949980c1736c1b1eb82e3d637b50d33c4cb1"
+  },
+  {
+    "file": "app/web/qr.js",
+    "sha256": "65702518a0d2e1520f93aec321b897888a6a19c19a377d780551ad5dd3aec9b2"
+  },
+  {
+    "file": "app/web/quan-ly-bv.js",
+    "sha256": "864f2665063829ac87a81d6920ccc3e45351aaae639685c240a9c493111fa723"
+  },
+  {
+    "file": "app/web/quan-ly-le.js",
+    "sha256": "cb99f3b6bef18384b089b2b4f99d7fc81d9a76e95a0e5424afc36e4efeb8bcb7"
+  },
+  {
+    "file": "app/web/quan-ly.css",
+    "sha256": "5ac87a3b14286caaf57a3adaaec2cf463ee649f9ceaaa684897aae87c6167531"
+  },
+  {
+    "file": "app/web/quan-ly.html",
+    "sha256": "f094807d96152a0f304fb1c5711a572913abd9d538be94fc41594293bba2fd4f"
+  },
+  {
+    "file": "app/web/quan-ly.js",
+    "sha256": "7dd49258478dfae09c8853b92af338977cd7ef9265ef028493ad4f59d51d6e98"
+  },
+  {
+    "file": "app/web/quay.html",
+    "sha256": "a4203f3f9168f8b674a38ab10e7ed354657b610eba7ce857e2fdd847272d08f1"
+  },
+  {
+    "file": "app/web/quay.js",
+    "sha256": "13eafca44ca266926303c7967d11253a21e7966d6de0898a3a20e1aa0d5308d3"
+  },
+  {
+    "file": "app/web/quet.html",
+    "sha256": "3f80cf64d3aeaffc5442b82d8916ec3883b9abdd9a6e4bba88adb73a94063281"
+  },
+  {
+    "file": "app/web/quet.js",
+    "sha256": "42ea1be65fc7d387a5b3e37f102c02a5a188a2a805d694f0ea564778fc69dfe3"
+  },
+  {
+    "file": "app/web/styles.css",
+    "sha256": "d15e62eeed005b88a58029b1b0e66f052ca1938ff75083ea775ea98b631f2e5b"
+  },
+  {
+    "file": ".dockerignore",
+    "sha256": "c45157385b83d6983f988adc2df2d9dfad28236b90aadad71b4ad10f716ce999"
+  },
+  {
+    "file": ".env.example",
+    "sha256": "76bdeee6b77e45fd6509c6068e39804b659026f8e3ffb3e63c742e4f86b16d08"
+  },
+  {
+    "file": ".gitignore",
+    "sha256": "a58cd54f158c9ec7d61dc00719eedbff511aa15a446ef53498142e2a321c5d7c"
+  },
+  {
+    "file": "compose.yaml",
+    "sha256": "e121b7049093341bc28d44bd6948a660afbe23dc093a389b04aa292007563483"
+  },
+  {
+    "file": "Dockerfile",
+    "sha256": "9f173eeab21ef82daddffd421f66570aa83a17db35dabf43d00d6a8a115fe24f"
+  },
+  {
+    "file": "README.md",
+    "sha256": "5204dfa4fa95f4726cc1a997945b82e634196466c2c6d71a8b6fbda11ed74a7f"
+  },
+  {
+    "file": "requirements-windows.txt",
+    "sha256": "b8b8f2361aa7020799e16cb23bbc52bc098dea12260a33502e91501c4d90c046"
+  },
+  {
+    "file": "requirements.txt",
+    "sha256": "cde2c2f94f905f2d2df183bb1b85ad23ab550f0902fae4d4fce78247e30d5c7e"
+  },
+  {
+    "file": "WINDOWS.md",
+    "sha256": "067f409bd4a63823b10e2f0fccc8afc7e9afacb4f7e85aad5239a146a399af6d"
+  }
+]

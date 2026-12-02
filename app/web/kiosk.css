@@ -1,0 +1,59 @@
+/* Kiosk tự phục vụ: toàn màn hình, chữ lớn, nút to, không cần chuột/bàn phím ngoài máy quét */
+:root { --teal: #0B7A73; --teal-dam: #075550; --nen: #EEF5F4; --muc: #12302D; --muc2: #3F5A57; --vien: #C9DCD9; --do: #B42318; --cam: #9A4508; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--nen); color: var(--muc); font-family: 'Be Vietnam Pro', system-ui, sans-serif; overflow: hidden; user-select: none; cursor: default; }
+.an { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; }
+.dau { flex: none; display: flex; align-items: center; gap: 28px; padding: 18px 48px; background: #fff; border-bottom: 1px solid var(--vien); }
+.dau .logo { height: 64px; width: auto; }
+.dau .ten { margin: 0; font-size: 30px; font-weight: 700; color: var(--teal-dam); flex: 1; }
+.dau .gio { margin: 0; font-size: 28px; font-weight: 600; color: var(--muc2); font-variant-numeric: tabular-nums; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 56px; gap: 28px; text-align: center; }
+h1 { margin: 0; font-size: 56px; line-height: 1.2; }
+.phu { margin: 0; font-size: 30px; color: var(--muc2); line-height: 1.45; max-width: 1400px; }
+
+/* màn chờ */
+.buoc { display: flex; gap: 28px; margin-top: 12px; }
+.buoc div { width: 360px; padding: 28px 24px; background: #fff; border: 2px solid var(--vien); border-radius: 24px; }
+.buoc b { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 34px; margin-bottom: 14px; }
+.buoc p { margin: 0; font-size: 28px; line-height: 1.35; font-weight: 600; }
+.may-quet { width: 220px; height: 160px; }
+.nhap-nhay { animation: nhay 1.6s ease-in-out infinite; }
+@keyframes nhay { 50% { opacity: .35; } }
+
+/* thẻ thông tin */
+.the { width: min(1500px, 100%); background: #fff; border: 3px solid var(--teal); border-radius: 28px; padding: 36px 48px; text-align: left; }
+.the .ho-ten { margin: 0 0 8px; font-size: 64px; line-height: 1.15; font-weight: 800; color: var(--teal-dam); letter-spacing: .5px; }
+.the .ma { margin: 0 0 22px; font-size: 26px; color: var(--muc2); }
+.the dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.the dt { font-size: 26px; color: var(--muc2); }
+.the dd { margin: 2px 0 0; font-size: 42px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.the .rong { grid-column: 1 / -1; }
+.the .ghi { margin: 20px 0 0; font-size: 24px; color: var(--muc2); }
+.hoi { margin: 0; font-size: 38px; font-weight: 700; }
+.nut { display: flex; gap: 32px; }
+.nut button { min-width: 520px; min-height: 120px; padding: 0 40px; border-radius: 28px; font: inherit; font-size: 38px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 18px; }
+.nut button svg { width: 48px; height: 48px; flex: none; }
+.dung { background: var(--teal); color: #fff; border: 0; box-shadow: 0 10px 0 var(--teal-dam); }
+.dung:active { transform: translateY(6px); box-shadow: 0 4px 0 var(--teal-dam); }
+.sai { background: #fff; color: var(--cam); border: 4px solid #E0A36A; }
+.nut button:disabled { opacity: .5; cursor: default; }
+.dem { margin: 0; font-size: 24px; color: var(--muc2); }
+.dem progress { display: block; width: 520px; height: 10px; margin: 10px auto 0; accent-color: var(--teal); }
+
+/* các màn thông báo */
+.vong { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.vong svg { width: 84px; height: 84px; }
+.vong.ok { background: #DDF3E4; color: #1E6B35; }
+.vong.loi { background: #FDE5E2; color: var(--do); }
+.vong.cho { background: #E1F1EF; color: var(--teal); }
+.ma-lon { font-size: 72px; font-weight: 800; letter-spacing: 4px; color: var(--teal-dam); margin: 0; }
+.quay { width: 110px; height: 110px; border-radius: 50%; border: 12px solid #CFE5E2; border-top-color: var(--teal); animation: quay 1s linear infinite; }
+@keyframes quay { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .quay, .nhap-nhay { animation: none; } }
+@media (max-width: 1100px) {
+  h1 { font-size: 42px; } .phu { font-size: 24px; }
+  .buoc { flex-direction: column; } .the dl { grid-template-columns: 1fr; }
+  .the .ho-ten { font-size: 46px; } .the dd { font-size: 32px; }
+  .nut { flex-direction: column; } .nut button { min-width: 0; width: 100%; font-size: 30px; min-height: 96px; }
+}
