@@ -57,6 +57,8 @@ Zalo/SMS thật chưa tích hợp. Gói này tắt chế độ gửi Zalo giả 
 
 ## Kiểm tra trước khi đưa vào sử dụng
 
+Kiểm thử hồi quy bản nháp phía trình duyệt (Node.js, không cần thư viện ngoài): `node tests/patient-draft.test.cjs`. Bộ này kiểm tra giữ nháp khi mở lại, giữ mã sau gửi, tách mã truy cập giữa các tab và xử lý khi trình duyệt chặn lưu.
+
 ```powershell
 python -m pip install -r requirements.txt
 python -m unittest discover -s app/database/tests -p 'test_migrate.py' -v

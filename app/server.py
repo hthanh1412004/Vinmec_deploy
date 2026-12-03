@@ -3148,7 +3148,8 @@ class Handler(BaseHTTPRequestHandler):
         cfg = doc_cau_hinh()
         ho_tro = cfg.get("ho_tro") or {"dien_thoai": "1900 xxxx", "gio_lam_viec": "[Thứ Hai – Thứ Bảy, 7:00 – 16:30]"}
         if path == "/api/quan-ly/thong-tin":                     # công khai: chỉ thông tin hỗ trợ cho màn đăng nhập
-            return self._json({"ho_tro": ho_tro, "demo": os.environ.get("KSK_DEMO_MODE") == "1"})
+            return self._json({"ho_tro": ho_tro, "demo": os.environ.get("KSK_DEMO_MODE") == "1",
+                               "zalo_mo_phong": (cfg.get("zalo") or {}).get("che_do") == "gia_lap"})
         if path == "/api/quan-ly/toi":
             p = self._phien(cho_doi_mk=True)
             if not p:
@@ -3624,8 +3625,10 @@ class Handler(BaseHTTPRequestHandler):
                 cty = self._cong_ty(nguoi["cong_ty"])
                 # đã đăng ký thành công: trả mã đăng ký (mã vạch) để người đó xem lại khi quên; bản khai phải còn trên máy chủ
                 dk = tim_ban_ghi(nguoi["ma_dk"]) if nguoi.get("ma_dk") else None
-                return self._json({"ma": nguoi["ma"], "ho_ten": nguoi["ho_ten"], "ngay_sinh": nguoi["ngay_sinh"], "gioi_tinh": nguoi["gioi_tinh"],
-                                   "sdt": nguoi["sdt"], "cong_ty": {"ma": cty["ma"], "ten": cty["ten"]}, "da_khai": bool(dk),
+                ca_nhan = (dk or {}).get("ca_nhan") or {}
+                return self._json({"ma": nguoi["ma"], "ho_ten": ca_nhan.get("ho_ten") or nguoi["ho_ten"],
+                                   "ngay_sinh": ca_nhan.get("ngay_sinh") or nguoi["ngay_sinh"], "gioi_tinh": ca_nhan.get("gioi_tinh") or nguoi["gioi_tinh"],
+                                   "sdt": ca_nhan.get("so_dien_thoai") or nguoi["sdt"], "cong_ty": {"ma": cty["ma"], "ten": cty["ten"]}, "da_khai": bool(dk),
                                    "ma_dk": dk["ma"] if dk else None, "gui_luc": dk.get("thoi_gian_gui") if dk else None})
             if path == "/api/ma-kham/da-gui":                     # bấm "Điều chỉnh thông tin": trả bản khai đã gửi (bản mới nhất,
                 if not ma_kham_cho_phep(self._ip()):              # gồm cả phần bệnh viện đã sửa) để điền lại toàn bộ form

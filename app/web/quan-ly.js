@@ -61,9 +61,9 @@ const todayISO = () => { const n = new Date(); return `${n.getFullYear()}-${p2(n
 
 // Logo Vinmec: web/logo-vinmec.png (hoặc .svg). Chưa có file thì hiện chữ "Vinmec" tạm.
 function logo(cao = 56) {
-  const img = h('img', { src: 'logo-vinmec.png', alt: 'Vinmec', height: cao, style: `display:block;height:${cao}px;width:auto;max-width:220px` });
+  const img = h('img', { src: '/logo-vinmec.png', alt: 'Vinmec', height: cao, style: `display:block;height:${cao}px;width:auto;max-width:220px` });
   img.addEventListener('error', () => {
-    if (!img.dataset.svg) { img.dataset.svg = '1'; img.src = 'logo-vinmec.svg'; return; }
+    if (!img.dataset.svg) { img.dataset.svg = '1'; img.src = '/logo-vinmec.svg'; return; }
     img.replaceWith(h('span', { style: 'font-size:30px;font-weight:700;letter-spacing:.5px;color:#0B7A73' }, 'Vinmec'));
   });
   return img;
@@ -71,7 +71,7 @@ function logo(cao = 56) {
 
 // ============================================================ trạng thái
 const S = {
-  view: 'boot', demo: false, vaiTro: 'cong_ty', tk: '', cty: null, rows: [], dots: [], dot: '', info: { ho_tro: { dien_thoai: '1900 xxxx', gio_lam_viec: '[Thứ Hai – Thứ Bảy, 7:00 – 16:30]' }, duong_dan_khai_bao: null },
+  view: 'boot', demo: false, zaloMoPhong: false, vaiTro: 'cong_ty', tk: '', cty: null, rows: [], dots: [], dot: '', info: { ho_tro: { dien_thoai: '1900 xxxx', gio_lam_viec: '[Thứ Hai – Thứ Bảy, 7:00 – 16:30]' }, duong_dan_khai_bao: null },
   state: 'ok', q: '', from: '', to: '', sk: 'name', dir: 1, page: 1, ov: 'none', sel: null, toast: null, expired: false,
   loginErr: '', tendn: '', pw: false, busy: false, copied: false, exportBusy: false, exportErr: '', idleSec: 900, opener: null, focusOv: false,
   goiKham: { coban: 'Gói cơ bản', tieuchuan: 'Gói tiêu chuẩn' }, xn: null,
@@ -327,6 +327,7 @@ const fmtLuc = (iso) => `${fmtTime(iso)} ${fmtDate(iso)}`;
 // Cột Zalo: trạng thái gửi; người chưa đăng ký có nút gửi lại (gửi lỗi, hoặc nhắc lại người chưa khai)
 function oZalo(r) {
   if (!r.p) return '—';
+  if (!S.zaloMoPhong) return h('span', { class: 'goi-cho', title: 'Xuất Excel để lấy đường dẫn gửi cho nhân viên.' }, 'Chưa kết nối');
   const z = r.p.zalo;
   const tt = !z ? h('span', { class: 'goi-cho' }, 'Chưa gửi')
     : z.trang_thai === 'da_gui' ? h('span', { class: 'zalo-ok', title: 'Đã gửi lúc ' + fmtLuc(z.luc) }, 'Đã gửi ', h('small', {}, fmtLuc(z.luc)))
@@ -511,7 +512,7 @@ function moThem() {
   let rows = null;
   try { rows = JSON.parse(localStorage.getItem(khoaNhapDs()) || 'null'); } catch { rows = null; }
   if (!Array.isArray(rows) || !rows.length) rows = Array.from({ length: 10 }, dongTrong);
-  S.them = { rows, busy: false, loi: '', kq: null, srv: {}, guiZalo: true };
+  S.them = { rows, busy: false, loi: '', kq: null, srv: {}, guiZalo: S.zaloMoPhong };
   moOv('them');
 }
 function luuNhap() { try { localStorage.setItem(khoaNhapDs(), JSON.stringify(S.them.rows)); } catch { /* bỏ qua */ } }
@@ -685,10 +686,11 @@ function overlay() {
         x.loi ? h('div', { class: 'note alert', role: 'alert' }, ic('alert', 20, 2), h('p', {}, h('strong', {}, 'Chưa lưu được: '), x.loi)) : null),
       h('div', { class: 'ft ft-zalo' },
         h('div', { class: 'chon-zalo' },
-          h('label', {}, h('input', { type: 'checkbox', id: 'ds-zalo', checked: x.guiZalo, disabled: x.busy,
-            onchange: (ev) => { x.guiZalo = ev.target.checked; S.focusOv = false; render(); } }), 'Gửi mã khám qua Zalo ngay sau khi lưu'),
-          h('p', { id: 'ds-zalo-gy' }, 'Mỗi người nhận tin mời kèm mã khám và đường dẫn khai báo riêng. Người đã có trong danh sách không được gửi lại. ',
-            h('em', {}, 'Mô phỏng: chưa kết nối Zalo OA; xem tin ở trang /zalo trên máy chạy hệ thống, số bắt đầu bằng 0900 giả lập gửi lỗi.'))),
+            h('label', {}, h('input', { type: 'checkbox', id: 'ds-zalo', checked: x.guiZalo, disabled: x.busy || !S.zaloMoPhong,
+            onchange: (ev) => { x.guiZalo = ev.target.checked; S.focusOv = false; render(); } }), S.zaloMoPhong ? 'Mô phỏng gửi mã khám qua Zalo sau khi lưu' : 'Gửi qua Zalo (chưa kết nối)'),
+          h('p', { id: 'ds-zalo-gy' }, S.zaloMoPhong
+            ? 'Chỉ mô phỏng, không gửi tin thật. Mỗi người có mã khám và đường dẫn riêng; người đã có trong danh sách không được gửi lại.'
+            : 'Zalo chưa được tích hợp. Lưu danh sách rồi xuất Excel để lấy mã khám và đường dẫn riêng gửi cho nhân viên.')),
         h('div', { class: 'ft-nut' },
           btn('Hủy', null, 'sec', () => { try { localStorage.removeItem(khoaNhapDs()); } catch { /* bỏ qua */ } dongOv(); }, { id: 'b-cancel' }),   // Hủy: bỏ bản nháp
           btn(x.busy ? 'Đang lưu…' : x.guiZalo ? 'Lưu, cấp mã khám và gửi Zalo' : 'Lưu và cấp mã khám', x.guiZalo ? 'send' : 'check', '', luuDanhSach,
@@ -849,7 +851,7 @@ document.addEventListener('keydown', (ev) => {
 
 async function boot() {
   render();
-  try { const info = await api('thong-tin'); S.info.ho_tro = info.ho_tro; S.demo = info.demo === true; } catch { /* dùng giá trị giữ chỗ */ }
+  try { const info = await api('thong-tin'); S.info.ho_tro = info.ho_tro; S.demo = info.demo === true; S.zaloMoPhong = info.zalo_mo_phong === true; } catch { /* dùng giá trị giữ chỗ */ }
   try {
     const t = await api('toi');
     Object.assign(S, { view: 'main', vaiTro: t.vai_tro, tk: t.tai_khoan, idleSec: t.het_phien_giay || 900 });

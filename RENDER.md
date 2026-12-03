@@ -16,6 +16,10 @@ Blueprint bật `KSK_DEMO_MODE=1`. URL gốc hiển thị trang đăng nhập nh
 
 Người test nhập mã **DEMO0001** như mã khám bình thường để mở phiếu trống và tự điền toàn bộ thông tin giả lập. Mỗi lần nhập mã tạo lời mời riêng, không tải hồ sơ người thử trước và không tự gửi bản khai. Mã khám thông thường vẫn tra cứu theo luồng hiện có; mã demo chỉ hoạt động khi bật `KSK_DEMO_MODE=1`. Đã bỏ cơ chế điền sẵn phiếu qua `?demo=1`.
 
+Tải lại trang trong cùng tab sẽ tìm lại lượt đang khai và cho người dùng chọn tiếp tục bản nháp; trang hoàn tất cũng giữ được mã đăng ký khi tải lại. Mã truy cập chỉ được giữ trong sessionStorage của tab, tách khỏi các tab khác. Dùng “Nhập mã khác / bắt đầu lượt mới” để trở lại màn nhập mã và mở phiếu demo mới.
+
+Zalo chưa kết nối được hiển thị là chưa kết nối, không tự chọn gửi tin khi thêm danh sách. Có thể tải Excel để lấy mã và đường dẫn mời riêng.
+
 Lần đầu bật demo, hệ thống thêm ba người khám giả thuộc VINFAST: một bản khai đã xác nhận gói cơ bản để tải phiếu, một bản khai chờ xác nhận và một lời mời để tự khai thử. Khởi động lại giữ nguyên những thao tác đã thực hiện, không xóa dữ liệu hay đặt lại hồ sơ. Đây là không gian dùng chung, không nhập thông tin người bệnh thật. Khi chuyển sang dùng thật, đặt `KSK_DEMO_MODE=0` và dùng DB mới: các API đăng nhập nhanh đóng mặc định khi không có cờ bật demo.
 
 ## Tài khoản quản trị và vận hành

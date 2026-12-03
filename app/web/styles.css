@@ -351,4 +351,6 @@ h1:focus, h1:focus-visible { outline: none; }
 .co-dinh small { font-weight: 500; color: #4F6563; font-size: 15px; }
 .demo-return { max-width: 834px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 8px 14px; background: #fff6e7; color: #715024; border: 1px solid #e0c9a5; font-size: 12px; }
 .demo-return a { color: #075f59; font-weight: 700; min-height: 28px; display: inline-flex; align-items: center; }
+.patient-tools { display: flex; justify-content: flex-end; padding: 6px 20px; border-bottom: 1px solid var(--line); }
+.patient-tools a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 600; }
 @media (max-width: 680px) { .demo-return { font-size: 11px; padding: 5px 10px; } }

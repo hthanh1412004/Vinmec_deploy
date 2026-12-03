@@ -64,6 +64,7 @@ const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 // ============================================================ trạng thái + bản nháp
 const KEY = 'ksk_ban_nhap_v1';
+const INVITATION_KEY = 'ksk_ma_dang_khai_v1';
 let ORDER = ['ca_nhan', 'giay_to', 'bo_sung', 'gia_dinh', 'ban_than', 'xem_lai', 'hoan_tat'];
 // Khách lẻ khám tổng quát (mở từ mã QR tại quầy): thêm bước chọn gói khám
 const ORDER_LE = ['ca_nhan', 'giay_to', 'bo_sung', 'goi', 'gia_dinh', 'ban_than', 'xem_lai', 'hoan_tat'];
@@ -131,6 +132,19 @@ function loadDraft() {
 }
 
 function clearDraft() { try { localStorage.removeItem(khoaNhap()); } catch { /* bỏ qua */ } }
+
+// Chỉ giữ mã truy cập trong tab hiện tại để tải lại trang không mất lượt khai.
+function rememberInvitation() {
+  if (!S.moi || !S.moiKhoa) return;
+  try { sessionStorage.setItem(INVITATION_KEY, JSON.stringify({ token: S.moiKhoa, demo: !!S.moi.demo })); } catch { /* vẫn cho phép khai khi trình duyệt chặn lưu */ }
+}
+function forgetInvitation() { try { sessionStorage.removeItem(INVITATION_KEY); } catch { /* bỏ qua */ } }
+function activeInvitation() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(INVITATION_KEY) || 'null');
+    return saved && typeof saved.token === 'string' && /^[A-Za-z0-9_~-]{6,40}$/.test(saved.token) ? saved : null;
+  } catch { return null; }
+}
 
 // ============================================================ ngày tháng
 function isoOf(t) {
@@ -288,7 +302,7 @@ function go(screen, opts = {}) {
   S.group = opts.group ?? (screen === 'ban_than' ? 0 : S.group);
   if (opts.replace) history.replaceState({ screen }, '');
   else if (!opts.pop) history.pushState({ screen }, '');
-  save();
+  if (!opts.keepDraft) save();
   render();
   window.scrollTo(0, 0);
   const t = document.querySelector('h1');
@@ -528,9 +542,9 @@ function notify(msg) {
 // ============================================================ khung màn hình
 // Logo Vinmec: web/logo-vinmec.png (hoặc .svg). Chưa có file thì hiện chữ "Vinmec" tạm.
 function logo() {
-  const img = h('img', { class: 'logo-img', src: 'logo-vinmec.png', alt: 'Vinmec', height: 56 });
+  const img = h('img', { class: 'logo-img', src: '/logo-vinmec.png', alt: 'Vinmec', height: 56 });
   img.addEventListener('error', () => {
-    if (!img.dataset.svg) { img.dataset.svg = '1'; img.src = 'logo-vinmec.svg'; return; }
+    if (!img.dataset.svg) { img.dataset.svg = '1'; img.src = '/logo-vinmec.svg'; return; }
     img.replaceWith(h('span', { class: 'logo-text' }, 'Vinmec'));
   });
   return img;
@@ -552,7 +566,8 @@ function shell(screen, main, foot) {
         Array.from({ length: total }, (_, i) => h('i', { class: i < step ? 'on' : '' })))));
   }
   const app = document.getElementById('app');
-  app.replaceChildren(top, h('main', {}, main), ...(foot ? [h('footer', { class: 'foot' }, foot)] : []));   // không có thanh nút: không in chữ "null"
+  const switchCode = S.moi && !S.le ? [h('div', { class: 'patient-tools' }, h('a', { href: '/khai-bao?moi=1' }, 'Nhập mã khác / bắt đầu lượt mới'))] : [];
+  app.replaceChildren(top, ...switchCode, h('main', {}, main), ...(foot ? [h('footer', { class: 'foot' }, foot)] : []));   // không có thanh nút: không in chữ "null"
 }
 
 function navFoot(screen, label) {
@@ -852,7 +867,7 @@ SCREENS.ma = () => {
 };
 
 // Tra mã khám (hoặc chuỗi trong đường dẫn) → điền sẵn thông tin công ty đã cung cấp
-async function traMa(q) {
+async function traMa(q, options = {}) {
   if (S.maBusy) return;
   const khoa = q.m || q.ma;
   if (!String(khoa || '').trim()) { S.maErr = 'Nhập mã khám'; render(); return; }
@@ -862,11 +877,17 @@ async function traMa(q) {
     const r = isDemo
       ? await api('/api/demo/ma-kham', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ma: khoa }) })
       : await api('/api/ma-kham?' + new URLSearchParams(q).toString());
-    S.maBusy = false; S.moi = r; S.moiKhoa = r.demo ? r.chuoi : khoa.trim(); S.dieuChinh = false;
+    if (options.demo) {
+      r.demo = true;
+      if (!r.da_khai) Object.assign(r, { ho_ten: '', gioi_tinh: '', ngay_sinh: '', sdt: '' });
+    }
+    S.maBusy = false; S.moi = r; S.moiKhoa = r.demo && r.chuoi ? r.chuoi : khoa.trim(); S.dieuChinh = false;
+    rememberInvitation();
     const [y = '', m = '', d = ''] = String(r.ngay_sinh || '').split('-');
     S.d = Object.assign(blank(), { ho_ten: r.ho_ten, gioi_tinh: r.gioi_tinh, ns: { d, m, y }, sdt: r.sdt, cong_ty: r.cong_ty });
     loadDraft();
-    if (r.da_khai && r.ma_dk) { S.xemMa = false; S.screen = 'da_dang_ky'; render(); window.scrollTo(0, 0); }   // đã đăng ký: hiện màn đã hoàn thành
+    if (S.resume) { S.dieuChinh = !!r.da_khai; go('ca_nhan', { keepDraft: true, replace: true }); }
+    else if (r.da_khai && r.ma_dk) { S.xemMa = !!options.resume; S.screen = 'da_dang_ky'; render(); window.scrollTo(0, 0); }   // đã đăng ký: hiện màn đã hoàn thành
     else go('ca_nhan');
   } catch (er) {
     S.maBusy = false; S.moi = null;
@@ -962,7 +983,7 @@ SCREENS.hoan_tat = () => {
     maVach(S.ref),
     h('p', { class: 'muted' }, 'Vui lòng đưa mã vạch này cho nhân viên.'));
   shell('hoan_tat', h('div', { class: 'finish' }, main),
-    h('button', { type: 'button', class: 'btn ghost grow', onclick: () => { S.d = blank(); S.ref = null; S.resume = null; clearDraft(); S.moi = null; S.maNhap = ''; S.dieuChinh = false; go('ca_nhan'); } }, ic('home', 26, 2.3), 'Về trang đầu'));
+    h('button', { type: 'button', class: 'btn ghost grow', onclick: () => { clearDraft(); forgetInvitation(); location.assign('/khai-bao?moi=1'); } }, ic('home', 26, 2.3), 'Về trang đầu'));
 };
 
 // ============================================================ gửi dữ liệu
@@ -1068,6 +1089,7 @@ async function boot() {
     return;
   }
   const qs = new URLSearchParams(location.search);
+  if (qs.get('moi') === '1') forgetInvitation();
   history.replaceState({ screen: 'ca_nhan' }, '');
   if (qs.get('le')) {                                  // khách lẻ: phiên khai báo do máy chủ mở khi quét mã QR tại quầy
     try {
@@ -1086,6 +1108,11 @@ async function boot() {
   }
   if (qs.get('m')) {                                   // mở từ đường dẫn mời (Zalo): tự tra mã, bỏ qua màn nhập mã
     await traMa({ m: qs.get('m') });
+    return;
+  }
+  const savedInvitation = activeInvitation();
+  if (savedInvitation) {
+    await traMa({ m: savedInvitation.token }, { demo: savedInvitation.demo, resume: true });
     return;
   }
   loadDraft();
