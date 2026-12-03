@@ -87,7 +87,7 @@ const blank = () => ({
 });
 
 const S = {
-  cfg: null, demoLoading: false, screen: 'ca_nhan', group: 0, d: blank(), errs: {}, showErr: false,
+  cfg: null, screen: 'ca_nhan', group: 0, d: blank(), errs: {}, showErr: false,
   fromReview: false, ref: null, sending: false, netErr: null, srvErr: null, expand: false,
   saveOk: true, resume: null,
   moi: null, moiKhoa: '', maErr: '', maBusy: false,   // mã khám do công ty gửi (thông tin điền sẵn) + khóa đã dùng (chuỗi đường dẫn / mã)
@@ -594,7 +594,7 @@ function phanKhachLe() {
 SCREENS.ca_nhan = () => {
   if (S.cfg.bat_buoc_ma && !S.moi && !S.le) return SCREENS.ma();
   const company = S.le ? phanKhachLe() : S.moi ? h('div', { class: 'field' }, h('div', { class: 'lab' }, 'Công ty'),
-    h('div', { class: 'co-dinh', 'data-k': 'cong_ty' }, S.moi.cong_ty.ten, h('small', {}, 'Mã khám ' + S.moi.ma)))
+    h('div', { class: 'co-dinh', 'data-k': 'cong_ty' }, S.moi.cong_ty.ten, h('small', {}, 'Mã khám ' + (S.moi.demo ? S.cfg.ma_demo : S.moi.ma))))
     : h('div', { class: 'field' }, h('div', { class: 'lab' }, 'Ông/Bà làm việc ở công ty nào?'),
     pickBtn(S.d.cong_ty ? S.d.cong_ty.ten : '', 'Chọn công ty', () => {
       openSheet({ title: 'Công ty', items: S.cfg.cong_ty.map((c) => c.ten), selected: S.d.cong_ty && S.d.cong_ty.ten, search: false,
@@ -609,7 +609,8 @@ SCREENS.ca_nhan = () => {
     h('h1', {}, 'Thông tin cá nhân'),
     // khai lần đầu: nhắc thông tin do công ty cung cấp; điều chỉnh (đã đăng ký) thì không hiện thông báo nào
     S.moi && !S.moi.da_khai ? h('div', { class: 'notice info', role: 'note', id: 'dien-san' }, ic('check', 26, 2.4),
-      h('div', {}, h('b', {}, `Thông tin do ${S.moi.cong_ty.ten} cung cấp`), h('span', {}, 'Ông/Bà kiểm tra lại; đúng thì bấm Tiếp tục, chưa đúng thì sửa trực tiếp.'))) : null,
+      h('div', {}, h('b', {}, S.moi.demo ? 'Phiếu demo trống' : `Thông tin do ${S.moi.cong_ty.ten} cung cấp`),
+        h('span', {}, S.moi.demo ? 'Tự nhập thông tin giả lập để trải nghiệm. Mỗi lần nhập mã demo sẽ mở một lượt thử riêng.' : 'Ông/Bà kiểm tra lại; đúng thì bấm Tiếp tục, chưa đúng thì sửa trực tiếp.'))) : null,
     h('label', { class: 'field' }, h('span', { class: 'lab' }, 'Họ và tên'),
       textIn('ho_ten', { cls: 'caps', caps: true, ta: true, ac: 'name', e: 'ho_ten' }),
       errNode('ho_ten')),
@@ -841,6 +842,8 @@ SCREENS.ma = () => {
   const main = [
     h('h1', {}, 'Nhập mã khám'),
     h('p', { class: 'muted' }, 'Mã khám do công ty gửi cho Ông/Bà qua Zalo hoặc tin nhắn, gồm 8 chữ và số (không có dấu gạch). Nếu Ông/Bà mở bằng đường dẫn trong tin nhắn thì không cần nhập mã.'),
+    S.cfg.ma_demo ? h('div', { class: 'notice info', role: 'note', id: 'demo-code-hint' }, ic('user', 26, 2.2),
+      h('div', {}, h('b', {}, 'Dùng thử với mã ' + S.cfg.ma_demo), h('span', {}, 'Nhập mã này vào ô bên dưới để mở phiếu trống và tự điền thông tin giả lập. Mã khám thông thường vẫn dùng như trước.'))) : null,
     h('form', { class: 'field', onsubmit: gui, novalidate: true }, h('label', { class: 'lab', for: 'ma-kham' }, 'Mã khám'), o,
       S.maErr ? h('div', { class: 'err', role: 'alert', id: 'ma-loi' }, ic('alert', 20, 2.4), S.maErr) : null),
   ];
@@ -855,9 +858,12 @@ async function traMa(q) {
   if (!String(khoa || '').trim()) { S.maErr = 'Nhập mã khám'; render(); return; }
   S.maBusy = true; S.maErr = ''; if (!q.m) render();
   try {
-    const r = await api('/api/ma-kham?' + new URLSearchParams(q).toString());
-    S.maBusy = false; S.moi = r; S.moiKhoa = khoa.trim(); S.dieuChinh = false;
-    const [y, m, d] = r.ngay_sinh.split('-');
+    const isDemo = S.cfg.ma_demo && String(khoa).trim().toUpperCase() === S.cfg.ma_demo;
+    const r = isDemo
+      ? await api('/api/demo/ma-kham', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ma: khoa }) })
+      : await api('/api/ma-kham?' + new URLSearchParams(q).toString());
+    S.maBusy = false; S.moi = r; S.moiKhoa = r.demo ? r.chuoi : khoa.trim(); S.dieuChinh = false;
+    const [y = '', m = '', d = ''] = String(r.ngay_sinh || '').split('-');
     S.d = Object.assign(blank(), { ho_ten: r.ho_ten, gioi_tinh: r.gioi_tinh, ns: { d, m, y }, sdt: r.sdt, cong_ty: r.cong_ty });
     loadDraft();
     if (r.da_khai && r.ma_dk) { S.xemMa = false; S.screen = 'da_dang_ky'; render(); window.scrollTo(0, 0); }   // đã đăng ký: hiện màn đã hoàn thành
@@ -1079,16 +1085,7 @@ async function boot() {
     return;
   }
   if (qs.get('m')) {                                   // mở từ đường dẫn mời (Zalo): tự tra mã, bỏ qua màn nhập mã
-    S.demoLoading = qs.get('demo') === '1';
     await traMa({ m: qs.get('m') });
-    if (qs.get('demo') === '1' && S.moi) {
-      try {
-        const sample = await api('/api/demo/mau?' + new URLSearchParams({ m: qs.get('m') }));
-        S.d = tuBanDaGui(sample); S.dieuChinh = !!S.moi.da_khai;
-        S.resume = null; S.errs = {}; S.showErr = false; go('ca_nhan');
-      } catch { notify('Chưa tải được dữ liệu mẫu. Bạn có thể điền thông tin giả lập hoặc quay lại trang demo để thử lại.'); }
-    }
-    if (S.demoLoading) { S.demoLoading = false; render(); }
     return;
   }
   loadDraft();

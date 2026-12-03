@@ -3642,6 +3642,7 @@ class Handler(BaseHTTPRequestHandler):
                 cfg = doc_cau_hinh()
                 return self._json({
                     "dot_kham": cfg["dot_kham"], "bat_buoc_ma": BAT_BUOC_MA,
+                    "ma_demo": "DEMO0001" if os.environ.get("KSK_DEMO_MODE") == "1" else None,
                     "cong_ty": cfg["cong_ty"], "noi_cap_cccd": cfg["noi_cap_cccd"],
                     "dan_toc": cfg["dan_toc"], "benh_gia_dinh": cfg["benh_gia_dinh"],
                     "tien_su_ban_than": cfg["tien_su_ban_than"],

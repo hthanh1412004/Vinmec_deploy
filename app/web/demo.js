@@ -39,6 +39,7 @@
     list.setAttribute('aria-busy', 'false');
     if (data.patient_url) patient.href = data.patient_url;
     else patient.removeAttribute('href');
+    if (data.patient_code) document.getElementById('patient-code').textContent = data.patient_code;
   }
   async function load() {
     if (busy) return;

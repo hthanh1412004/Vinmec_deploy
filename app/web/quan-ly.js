@@ -219,6 +219,7 @@ function loginView() {
           h('strong', {}, 'Dùng thử ngay, không cần mật khẩu'),
           btn(S.busy ? 'Đang đăng nhập…' : 'Vào vai trò bác sĩ', 'user', '', () => dangNhapDemo('bac_si'), { id: 'demo-login-doctor', disabled: S.busy }),
           btn('Vào vai trò công ty', 'users', 'sec', () => dangNhapDemo('cong_ty'), { id: 'demo-login-company', disabled: S.busy }),
+          h('a', { href: '/khai-bao', id: 'patient-entry' }, 'Người khám: nhập mã khai báo'),
           h('a', { href: '/demo' }, 'Xem hướng dẫn và hồ sơ mẫu')) : null,
         S.loginErr ? h('div', { class: 'msg err', role: 'alert' }, ic('alert', 20, 2), h('span', {}, S.loginErr)) : null,
         h('div', { class: 'fld' }, h('label', { for: 'tendn' }, 'Tên đăng nhập'),

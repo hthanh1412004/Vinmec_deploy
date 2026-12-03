@@ -13,6 +13,7 @@ PEOPLE = [
     {"ho_ten": "LÊ VĂN MẪU", "gioi_tinh": "Nam", "ngay_sinh": "1995-03-15", "sdt": "0900000003"},
 ]
 SETTING = "demo_fixtures_v1"
+PATIENT_CODE = "DEMO0001"
 
 
 def enabled():
@@ -78,9 +79,29 @@ def info(server):
     confirmations = server.doc_xac_nhan()
     people = fixture_people(server)
     return {"enabled": True, "accounts": {role: account[0] for role, account in ROLES.items()},
-            "patient_url": "/?m=" + people[2]["chuoi"] + "&demo=1" if len(people) == 3 else None,
+            "patient_url": "/khai-bao", "patient_code": PATIENT_CODE,
             "samples": [{"name": p["ho_ten"], "code": p.get("ma_dk"),
                          "confirmed": confirmations.get(p.get("ma_dk"), {}).get("trang_thai") == "xac_nhan"} for p in people]}
+
+
+def start_form(handler, server, body):
+    if not handler._cung_nguon():
+        return handler._json({"loi": "Yêu cầu không hợp lệ."}, 403)
+    code = body.get("ma") if isinstance(body, dict) else None
+    if not isinstance(code, str) or code.strip().upper() != PATIENT_CODE:
+        return handler._json({"loi": "Mã demo không đúng."}, 400)
+    if not server.ma_kham_cho_phep(handler._ip()):
+        return handler._json({"loi": "Bạn đã mở nhiều lượt thử. Vui lòng thử lại sau một phút."}, 429)
+    # Mỗi lần nhập mã demo tạo lời mời riêng; không đọc lại hồ sơ của người thử trước.
+    person = {"ho_ten": "NGƯỜI THỬ DEMO " + secrets.token_hex(6).upper(), "gioi_tinh": "Nam",
+              "ngay_sinh": "1990-01-01", "sdt": "0900000000"}
+    added, _, errors = server.them_danh_sach("VINFAST", "nhansu.demo", [person])
+    if errors or len(added) != 1:
+        return handler._json({"loi": "Chưa mở được phiếu demo. Vui lòng thử lại."}, 503)
+    invitation = next(p for p in server.doc_ds()["nguoi"] if p["id"] == added[0])
+    return handler._json({"ma": invitation["ma"], "chuoi": invitation["chuoi"], "demo": True,
+                          "cong_ty": {"ma": "VINFAST", "ten": "Vinfast"}, "da_khai": False,
+                          "ho_ten": "", "gioi_tinh": "", "ngay_sinh": "", "sdt": "", "ma_dk": None})
 
 
 def login(handler, server, body):

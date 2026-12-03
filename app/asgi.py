@@ -21,14 +21,9 @@ class WebHandler(server.Handler):
                 return self._json({"loi": "Không tìm thấy"}, 404)
             if url.path == "/api/demo/thong-tin":
                 return self._json(demo.info(server))
-            if url.path == "/api/demo/mau":
-                value = parse_qs(url.query).get("m", [""])[0]
-                people = demo.fixture_people(server)
-                if len(people) == 3 and value and value == people[2]["chuoi"]:
-                    record, errors = server.kiem_tra(demo.sample_payload(server, people[2], 2), server.doc_cau_hinh())
-                    return self._json(record) if not errors else self._json({"loi": "Mẫu chưa sẵn sàng"}, 503)
-                return self._json({"loi": "Không có phiếu mẫu này"}, 404)
             return self._json({"loi": "Không tìm thấy"}, 404)
+        if url.path in ("/khai-bao", "/khai-bao/"):
+            return self._static("/index.html")
         if (url.path == "/" and not any(key in parse_qs(url.query) for key in ("m", "cty", "le", "k"))) or url.path in ("/quanly", "/quanly/"):
             return self._static("/quan-ly.html")
         if demo.enabled() and url.path in ("/demo", "/demo/"):
@@ -45,6 +40,11 @@ class WebHandler(server.Handler):
                 body = self._doc_json()
                 if body is not None:
                     return demo.login(self, server, body)
+                return
+            if urlparse(self.path).path == "/api/demo/ma-kham":
+                body = self._doc_json()
+                if body is not None:
+                    return demo.start_form(self, server, body)
                 return
             return self._json({"loi": "Không tìm thấy"}, 404)
         return super().do_POST()

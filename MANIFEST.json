@@ -77,7 +77,7 @@
   },
   {
     "file": "app/asgi.py",
-    "sha256": "4de2f5f104c176c2740dbcf91147474c5fa545e30fdc22a8a5e3f2f08efd4a00"
+    "sha256": "0d95fc22d912b053f8bde70998a090c0fa21ffd263aeb99e0b2b389051584b46"
   },
   {
     "file": "app/data/cau_hinh.json",
@@ -149,7 +149,7 @@
   },
   {
     "file": "app/server.py",
-    "sha256": "1bb31b9127e7682306532ca115954d92a125553ec12d52e54cd72fa7303802c0"
+    "sha256": "babca37377b93167196f99e6de76de87c6589879af1618aa4de9c0d7dd29f308"
   },
   {
     "file": "app/tools/dien_phieu.py",
@@ -181,7 +181,7 @@
   },
   {
     "file": "app/web/app.js",
-    "sha256": "291435c3a07c3d2690f1ee186623e768ad04bf1ca0130db6a7545f399b4477df"
+    "sha256": "03a65e8b3dd12ccd14d26d25ceec92d4116672f010e34731e8aac57d87db43bb"
   },
   {
     "file": "app/web/barcode.js",
@@ -245,7 +245,7 @@
   },
   {
     "file": "app/web/index.html",
-    "sha256": "6beae426f6659f50a10fc6edf79bca8e6a02e9bcce7ccc8f05e6fa6565f44c95"
+    "sha256": "55587883bc0c70139f01be5513a71bc363e28e161bcbc48fff85323702ea8903"
   },
   {
     "file": "app/web/kiosk.css",
@@ -285,7 +285,7 @@
   },
   {
     "file": "app/web/quan-ly.js",
-    "sha256": "e42c9d9227cf435ac804f74e1400d8dc79f236f6477d82d8bced3b14ceaebf99"
+    "sha256": "e11727f45284aa06ab0cab6095394eccdd5570daa047ef3d1c2051f22b5dd31e"
   },
   {
     "file": "app/web/quay.html",
@@ -349,7 +349,7 @@
   },
   {
     "file": "RENDER.md",
-    "sha256": "84842367d3bc7d07525c45ce230618c3a62767819a23972881c456c1c96367d3"
+    "sha256": "1293932a6328c5a7379dffa8a252ac6f56b7cc942d3bbb9064496a3e7142b803"
   },
   {
     "file": "app/render_start.py",
@@ -361,15 +361,15 @@
   },
   {
     "file": "app/demo.py",
-    "sha256": "42d77d3dfee741cfece89dbbf2e20ac7ef5e6ddbb1b1f0b325aa8949b6f5fba8"
+    "sha256": "abe927516a6f20e22669adc8386f8b4041d96bb4b7942f34d3caa46bb44dff52"
   },
   {
     "file": "app/database/tests/test_demo.py",
-    "sha256": "ac41b07384ffbd6cb72c640b0026b2334414b24ef290659cbad3223676a68ebf"
+    "sha256": "5a1c1fb41025cfecbf14ec81f96586cd10221af6935c9ac716dfef725e142215"
   },
   {
     "file": "app/web/demo.html",
-    "sha256": "c2a5b9e12e10f0c2b1fa332f1bdc110d7fa5ec03e243791b60c1b718a2a7cf07"
+    "sha256": "8210a34d11dd1f7b7d07840f0c53b9aed22880b77cedd5246f12b17d57020c02"
   },
   {
     "file": "app/web/demo.css",
@@ -377,7 +377,7 @@
   },
   {
     "file": "app/web/demo.js",
-    "sha256": "b5a5ef3c12752b5149d3f8afa3cac4665eb47bfc1f7ac33a31966511a763b7bd"
+    "sha256": "158b4a8b986dd87cccfa34e0d8d19868cddeb89416805668e929bed5d36b9488"
   },
   {
     "file": "app/web/demo-nav.js",
@@ -385,7 +385,7 @@
   },
   {
     "file": "app/web/onboarding.js",
-    "sha256": "520fbf46feb7729094fd1afb9d10a1c40e9b4359f77ffa615e052b70d69f1f1f"
+    "sha256": "c746525f4dd79d38929eeff26fb48b8352a379997510291c23f6ef0cd5cdbbce"
   },
   {
     "file": "app/web/onboarding.css",

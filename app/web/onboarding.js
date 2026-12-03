@@ -8,11 +8,12 @@
     demo: ['Không gian demo', [
       step('[data-role="bac_si"]', 'Bắt đầu bằng vai trò bác sĩ', 'Bấm nút này để vào màn hình bệnh viện bằng tài khoản mẫu. Bạn không cần nhập tên hay mật khẩu.'),
       step('[data-role="cong_ty"]', 'Đổi vai để thử xác nhận gói', 'Vai trò công ty giúp thêm người khám, lấy mã mời và xác nhận gói. Bạn có thể quay lại đây để chuyển vai bất cứ lúc nào.'),
-      step('#patient', 'Thử quy trình của người khám', 'Mở phiếu khai báo có thông tin giả lập điền sẵn. Bạn vẫn tự xem lại và xác nhận trước khi gửi.'),
+      step('#patient', 'Thử quy trình của người khám', 'Mở màn nhập mã, gõ DEMO0001 rồi tự điền phiếu trống. Mã khám thông thường vẫn sử dụng như trước.'),
       step('#samples-title', 'Có sẵn hồ sơ để thực hành', 'Hồ sơ đã xác nhận có thể tải phiếu ngay. Sao chép mã mẫu và dán vào ô tìm kiếm ở màn hình bác sĩ.')]],
     login: ['Đăng nhập', [
       step('#demo-login-doctor', 'Thử nhanh với vai trò bác sĩ', 'Bấm “Vào vai trò bác sĩ” để đăng nhập tài khoản demo. Đây là cách nhanh nhất để xem hồ sơ và tải thử phiếu khám.'),
       step('#demo-login-company', 'Thử vai trò công ty', 'Nút này mở tài khoản nhân sự demo để bạn thử thêm danh sách và xác nhận gói khám.'),
+      step('#patient-entry', 'Tự khai như người khám', 'Mở màn nhập mã khám. Để dùng thử, nhập DEMO0001 rồi tự điền thông tin giả lập từ đầu.'),
       step('#tendn', 'Dùng tài khoản riêng khi cần', 'Nếu đã được cấp tài khoản, nhập tên đăng nhập và mật khẩu ở hai ô bên dưới rồi bấm “Đăng nhập”.')]],
     login_regular: ['Đăng nhập', [
       step('#tendn', 'Nhập tên tài khoản', 'Dùng tên đăng nhập do người quản trị cấp cho bạn.'),
@@ -53,14 +54,14 @@
       step('#mk-moi', 'Chọn mật khẩu mới', 'Nhập mật khẩu tối thiểu 10 ký tự, khác mật khẩu cũ và không chứa tên đăng nhập.'),
       step('#mk-lai', 'Xác nhận lại mật khẩu', 'Nhập lại chính xác mật khẩu mới, rồi lưu để tiếp tục làm việc.')]],
     patient_code: ['Mở phiếu khai báo', [
-      step('#ma-kham', 'Nhập mã được công ty gửi', 'Dùng mã khám hoặc đường dẫn mời dành riêng cho bạn để mở đúng phiếu.'),
-      step('#ma-tiep', 'Kiểm tra và tiếp tục', 'Sau khi mở phiếu, xem lại thông tin được điền sẵn. Nếu đang thử demo, dùng thông tin giả lập.')]],
+      step('#ma-kham', 'Nhập mã khám như thông thường', 'Nhập mã công ty đã gửi. Nếu đang dùng thử, nhập DEMO0001 để mở một phiếu demo trống.'),
+      step('#ma-tiep', 'Mở phiếu để tự khai', 'Bấm “Tiếp tục” sau khi nhập mã. Với mã demo, bạn tự điền toàn bộ thông tin và dùng dữ liệu giả lập.')]],
     patient_personal: ['Thông tin cá nhân', [
       step('main h1', 'Khai báo theo từng phần', 'Thanh tiến trình cho biết bạn đang ở đâu. Thông tin nhập được giữ trong bản nháp trên trình duyệt này.'),
-      step('[data-k="ho_ten"]', 'Kiểm tra thông tin cá nhân', 'Kiểm tra họ tên, giới tính, ngày sinh và số điện thoại. Ở bản demo, thông tin giả đã được điền để bạn thử nhanh.'),
+      step('[data-k="ho_ten"]', 'Nhập thông tin cá nhân', 'Điền họ tên, giới tính, ngày sinh và số điện thoại. Khi dùng mã demo, hãy tự nhập thông tin giả lập.'),
       step('.foot .btn.grow', 'Đi tiếp khi thông tin đã đúng', 'Bấm “Tiếp tục”. Nếu có ô thiếu hoặc chưa đúng, hệ thống sẽ chỉ rõ vị trí cần sửa.')]],
     patient_identity: ['Giấy tờ và địa chỉ', [
-      step('[data-k="cccd"]', 'Kiểm tra giấy tờ', 'Nhập số CCCD, ngày cấp và chọn nơi cấp. Khi thử demo, giữ dữ liệu giả đã được điền sẵn.'),
+      step('[data-k="cccd"]', 'Nhập thông tin giấy tờ', 'Nhập số CCCD, ngày cấp và chọn nơi cấp. Khi dùng thử, chỉ nhập thông tin giả lập.'),
       step('.foot .btn.grow', 'Chọn đủ địa chỉ rồi đi tiếp', 'Chọn tỉnh/thành phố và phường/xã của địa chỉ thường trú trước khi bấm “Tiếp tục”.')]],
     patient_extra: ['Thông tin bổ sung', [
       step('main h1', 'Bổ sung thông tin còn lại', 'Chọn dân tộc, nghề nghiệp và cho biết nơi ở hiện tại có giống địa chỉ thường trú không.'),
@@ -106,7 +107,7 @@
       }
       return S.state === 'ok' ? 'company' : null;
     }
-    if (!S.cfg || S.demoLoading || !document.querySelector('#app main')) return null;
+    if (!S.cfg || !document.querySelector('#app main')) return null;
     if (document.querySelector('input[data-k="dong_y"]')) return 'consent';
     if (document.querySelector('.dim')) return null;
     if (document.getElementById('ma-kham')) return 'patient_code';
