@@ -385,11 +385,11 @@
   },
   {
     "file": "app/web/onboarding.js",
-    "sha256": "c746525f4dd79d38929eeff26fb48b8352a379997510291c23f6ef0cd5cdbbce"
+    "sha256": "fe701e5d2ec6ec04613c94f1a5628d97f1ee67a449d453da3ee8c6b52b5c03c6"
   },
   {
     "file": "app/web/onboarding.css",
-    "sha256": "fc019e930e0af421d60f569e8e7f777d87b0ffa5374b68fa57cf871cabd35aac"
+    "sha256": "4fb035e61d9ee9df96f9f3b513988abf8a8ee4788e5620f0c77761a8acfeaebf"
   },
   {
     "file": "app/database/tests/test_patient.py",

@@ -161,6 +161,24 @@
     panel.append(header, count, title, description, progress, footer);
     layer.append(spotlight, panel); document.body.append(launcher, layer);
 
+    function positionLauncher() {
+      const dialog = document.querySelector('.dlg');
+      const login = document.querySelector('.login .card');
+      const app = document.getElementById('app');
+      const host = dialog || login || app || document.body;
+      let bar = host.querySelector(':scope > .onboard-help-bar');
+      if (!bar) {
+        bar = element('div', 'onboard-help-bar');
+        if (login && !dialog) login.append(bar);
+        else {
+          const heading = host.querySelector(':scope > .hd, :scope > .top');
+          if (heading) heading.after(bar);
+          else host.prepend(bar);
+        }
+      }
+      if (launcher.parentNode !== bar) bar.append(launcher);
+    }
+
     function finish(save) {
       if (!active) return;
       if (save) remember(active.key);
@@ -169,6 +187,7 @@
       active = null; layer.hidden = true; launcher.hidden = !context();
       for (const [el, inert] of locked) el.inert = inert;
       locked = new Map();
+      positionLauncher();
       if (focus && focus.isConnected) { try { focus.focus({ preventScroll: true }); } catch { /* phần tử chỉ để đọc */ } }
     }
 
@@ -235,9 +254,7 @@
         place(); return;
       }
       launcher.hidden = !key;
-      const foot = document.querySelector('.foot');
-      const box = foot && foot.getBoundingClientRect();
-      launcher.style.bottom = box && box.top < innerHeight && box.bottom > 0 ? `${innerHeight - box.top + 12}px` : '16px';
+      if (key) positionLauncher();
       if (key && !seen(key)) start(key);
     }
     const observer = new MutationObserver(records => {

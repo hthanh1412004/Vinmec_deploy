@@ -1,5 +1,10 @@
 .onboard-launcher,.onboard-layer{font:400 14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:#12302d;box-sizing:border-box}
-.onboard-launcher{position:fixed;right:16px;bottom:16px;z-index:90;border:1px solid #a7c8c0;border-radius:24px;min-height:44px;padding:9px 17px;background:#fff;color:#075f59;font-weight:600;box-shadow:0 3px 16px #12302d1a;cursor:pointer}
+.onboard-help-bar{display:flex;justify-content:flex-end;align-items:center;flex:none;padding:6px 20px;min-width:0;border-bottom:1px solid #d7e5e1;background:#f4f8f7}
+.onboard-help-bar:empty{display:none}
+body>.onboard-help-bar{max-width:1200px;margin:0 auto}
+.login .onboard-help-bar{justify-content:center;padding:8px 0 0;margin-top:10px;border:0;background:transparent}
+.dlg>.onboard-help-bar{padding:4px 18px;border-radius:8px}
+.onboard-launcher{position:static;border:1px solid #a7c8c0;border-radius:24px;min-height:44px;padding:9px 17px;background:#fff;color:#075f59;font-weight:600;cursor:pointer}
 .onboard-launcher:hover{background:#e6f4f2}
 .onboard-layer{position:fixed;inset:0;z-index:10000;isolation:isolate;overscroll-behavior:contain}
 .onboard-layer[hidden],.onboard-launcher[hidden],.onboard-spot[hidden]{display:none!important}
@@ -24,5 +29,5 @@
 .onboard-next:hover{background:#075f59}
 .onboard-panel button:disabled{opacity:.45;cursor:default}
 .onboard-panel :focus-visible,.onboard-launcher:focus-visible{outline:3px solid #b76d19;outline-offset:3px}
-@media(max-width:480px){.onboard-panel{padding:18px}.onboard-panel h2{font-size:20px}.onboard-footer{flex-wrap:wrap;justify-content:space-between}.onboard-actions{margin-left:auto}.onboard-panel button{font-size:12px;padding:10px}.onboard-launcher{right:12px;font-size:12px;padding:8px 13px}}
+@media(max-width:480px){.onboard-panel{padding:18px}.onboard-panel h2{font-size:20px}.onboard-footer{flex-wrap:wrap;justify-content:space-between}.onboard-actions{margin-left:auto}.onboard-panel button{font-size:12px;padding:10px}.onboard-launcher{font-size:12px;padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){.onboard-progress span{transition:none}}
